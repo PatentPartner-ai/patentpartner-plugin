@@ -23,6 +23,14 @@ claude plugin install patentpartner@patentpartner
 
 **Other tools:** point your tool's plugin loader at this repository, or copy a skill folder.
 
+**Tessl:**
+
+```sh
+npx tessl i github:PatentPartner-ai/patentpartner-plugin --skill patentpartner-disclosure
+```
+
+In a folder where Tessl has not run before, this first runs Tessl's own setup, which adds `tessl.json`, `CLAUDE.md`, `AGENTS.md`, a `.tessl/` folder and MCP settings files for several coding tools (for example `.mcp.json`, `.cursor/`, `.vscode/`). Those files come from Tessl, not from this plugin; review them before you commit.
+
 See [setup](docs/setup.md) for details and a try-before-install option.
 
 ### 2. Ask
