@@ -1,0 +1,23 @@
+{
+  "name": "patentpartner",
+  "owner": {
+    "name": "Patent Gravity LLC",
+    "url": "https://patentpartner.ai"
+  },
+  "metadata": {
+    "description": "Patent Partner for Claude: turn a code repository into an invention disclosure and prepare a U.S. provisional filing packet on your own machine, ready for drafting in Patent Partner.",
+    "version": "0.5.0"
+  },
+  "plugins": [
+    {
+      "name": "patentpartner",
+      "source": "./",
+      "description": "Invention disclosure from code and USPTO provisional filing prep, on your own machine.",
+      "version": "0.5.0",
+      "author": { "name": "Patent Gravity LLC" },
+      "homepage": "https://patentpartner.ai",
+      "repository": "https://github.com/PatentPartner-ai/patentpartner-plugin",
+      "category": "productivity"
+    }
+  ]
+}

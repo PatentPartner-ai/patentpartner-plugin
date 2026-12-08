@@ -1,0 +1,105 @@
+# Patent Partner plugin
+
+Turn a code repository into an invention disclosure and prepare a U.S. provisional patent filing packet from inside your coding agent, ready for drafting in [Patent Partner](https://patentpartner.ai).
+
+Patent Partner is patent drafting software built by a patent attorney. It works in five stages in one workspace: Disclosure, Claims, Figures, Specification, and Review & export. You get native Word, editable PowerPoint figures, PDF and Markdown. This plugin covers the step before that: getting an invention out of a codebase and onto the page.
+
+**Works with:** [Claude Code](https://code.claude.com) · [Cursor](https://cursor.com) · Claude Desktop and claude.ai (skill upload) · any [Agent Plugins](https://agent-plugins.org) client
+
+## Quick start
+
+### 1. Install
+
+**Claude Code:**
+
+```sh
+claude plugin marketplace add PatentPartner-ai/patentpartner-plugin
+claude plugin install patentpartner@patentpartner
+```
+
+**Cursor:** copy this repository to `~/.cursor/plugins/local/patentpartner` and reload Cursor.
+
+**Claude Desktop / claude.ai:** zip a skill folder (for example `skills/patentpartner-disclosure/`) and upload it under Settings > Capabilities > Skills.
+
+**Other tools:** point your tool's plugin loader at this repository, or copy a skill folder.
+
+See [setup](docs/setup.md) for details and a try-before-install option.
+
+### 2. Ask
+
+From inside the repository you want to protect:
+
+> "What could we patent in this repo? Prep an invention disclosure."
+
+Then, when the disclosure is ready:
+
+> "Help me set up a USPTO account and prepare the forms for a provisional filing."
+
+Or, once you have a disclosure:
+
+> "Rewrite the main mechanism at a broader level, without naming our libraries."
+
+### 3. Draft in Patent Partner
+
+Upload the disclosure to a project at [patentpartner.ai](https://patentpartner.ai) and run the Claims, Figures and Specification stages there. Patent Partner is in an invite-only beta: [request an invite](https://patentpartner.ai/waitlist).
+
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| `patentpartner-disclosure` | Reads your repository and writes an invention disclosure: the mechanisms specific to your code, each at three levels of breadth, plus the dates and ownership facts a practitioner will ask about |
+| `patentpartner-provisional-filing` | Walks through USPTO.gov, ID.me and Patent Center setup, applicant and entity status, the public provisional forms, and a pre-upload checklist |
+
+Both skills write to folders on your machine (`~/patentpartner-disclosures/` and `~/patentpartner-filings/`), outside every repository. Patent Partner receives a disclosure only when you upload it yourself. The USPTO receives a filing only when you sign in to Patent Center and submit it yourself.
+
+## Patent Partner connector
+
+A hosted Patent Partner connector, with your own Patent Partner sign-in, is planned. This package ships no connector; both skills work without one.
+
+## What this plugin is not
+
+It does not judge patentability, search prior art, file applications or give legal advice. Patent Partner is drafting software, not a law firm. You review and sign off on everything.
+
+## Privacy
+
+The local skills run under your own coding agent's account and settings. Patent Partner does not train AI models on your files, notes or drafts. See the [Privacy Policy](https://patentpartner.ai/privacy).
+
+## Plugin structure
+
+Markdown and JSON only. No scripts, no dependencies, no build.
+
+```text
+patentpartner-plugin/
+├── plugin.json                    # Portable Agent Plugins manifest
+├── .claude-plugin/plugin.json     # Claude Code manifest
+├── .claude-plugin/marketplace.json  # Claude marketplace definition
+├── .cursor-plugin/plugin.json     # Cursor manifest
+├── skills/                        # 2 skills (table above)
+├── assets/icon.svg, icon.png     # Listing icon (draft)
+├── rules/patentpartner-routing.mdc  # Routes patent requests to the right skill
+├── docs/                          # Setup, provenance, release status
+├── .github/workflows/             # Closes outside pull requests, points to Issues
+├── LICENSE                        # Apache-2.0
+├── CHANGELOG.md
+└── README.md
+```
+
+## Development
+
+Run `claude plugin validate .` and keep the plugin name, version and links consistent across the three manifests. See [release status](docs/release-status.md) for what has been checked and what remains before a public release. The repository layout follows [CellCog's plugin](https://github.com/CellCog/cellcog-plugin); see [provenance](docs/provenance.md).
+
+## Feedback
+
+This is a distribution repository: it publishes the plugin, and changes come from the Patent Partner team. For help, email support@patentpartner.ai. Report bugs, questions and ideas in [Issues](https://github.com/PatentPartner-ai/patentpartner-plugin/issues). Pull requests from outside contributors are closed automatically with a pointer to Issues.
+
+## Links
+
+- Website: https://patentpartner.ai
+- Request an invite: https://patentpartner.ai/waitlist
+- Privacy: https://patentpartner.ai/privacy
+- Terms: https://patentpartner.ai/terms
+- Support: support@patentpartner.ai
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE). The Patent Partner name and icon are trademarks of Patent Gravity LLC and are not licensed under it.

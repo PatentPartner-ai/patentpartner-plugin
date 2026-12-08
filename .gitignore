@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.log
+node_modules/
+.next/
+.vercel/
+dist/
+coverage/
+__pycache__/
+.venv/
+*.zip
+*.tar.gz

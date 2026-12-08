@@ -1,0 +1,12 @@
+{
+  "name": "patentpartner",
+  "displayName": "Patent Partner",
+  "version": "0.5.0",
+  "description": "Turn a code repository into an invention disclosure and prepare a U.S. provisional patent filing packet, ready for drafting in Patent Partner.",
+  "author": { "name": "Patent Gravity LLC" },
+  "license": "Apache-2.0",
+  "homepage": "https://patentpartner.ai",
+  "repository": "https://github.com/PatentPartner-ai/patentpartner-plugin",
+  "privacyPolicyUrl": "https://patentpartner.ai/privacy",
+  "keywords": ["patent-partner", "patents", "invention-disclosure", "provisional-patent", "uspto", "patent-drafting"]
+}

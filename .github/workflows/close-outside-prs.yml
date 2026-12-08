@@ -1,0 +1,29 @@
+name: Close outside pull requests
+
+# This is a distribution repository. Changes come from the maintainers;
+# everyone else is welcome to file an issue instead.
+# pull_request_target is used only to comment and close. It never checks out
+# or runs code from the pull request.
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: >-
+      github.event.pull_request.author_association != 'OWNER' &&
+      github.event.pull_request.author_association != 'MEMBER' &&
+      github.event.pull_request.author_association != 'COLLABORATOR'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment and close
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr close "$PR" --comment "Thanks for taking the time. This repository distributes the Patent Partner plugin and doesn't accept outside pull requests. Please open an issue instead for bugs, questions or ideas: https://github.com/${GH_REPO}/issues/new"

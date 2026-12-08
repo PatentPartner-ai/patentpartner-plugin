@@ -1,0 +1,40 @@
+# Changelog
+
+## 0.5.0 — 2026-12-03
+
+- Skills-only build for the Claude plugin directory: kept `patentpartner-disclosure` and `patentpartner-provisional-filing`, which run locally and need no connection.
+- Removed `patentpartner-setup`, `patentpartner-workspace`, `patentpartner-runs`, the `/patentpartner-setup` command and the old MCP tool catalog (`docs/capabilities.md`). They return with the hosted Patent Partner connector.
+- Routing rule, README and setup guide now cover only the two local skills. Added example prompts and a draft icon.
+- Support contact: support@patentpartner.ai, in the README.
+- Licensed under Apache-2.0 (`LICENSE`, and `license` in the manifests).
+
+## 0.4.0 — 2026-12-03
+
+- Renamed from PatentAgents to Patent Partner: plugin name `patentpartner`, skills `patentpartner-*`, command `patentpartner-setup`, rule `patentpartner-routing`, links to https://patentpartner.ai.
+- Local output folders are now `~/patentpartner-disclosures/` and `~/patentpartner-filings/`.
+- Removed the MCP configuration (`.mcp.json`, `mcp.json`, Cursor `mcpServers`): the old `www.patentagents.ai/mcp` endpoint is paused and Patent Partner has no public connector yet. `patentpartner-setup` now reports that and offers the local workflows.
+- Removed the private docket allocator (`DOCKET-AND-PATENT-CENTER.md`, `scripts/docket.py`): it was an internal workflow. The public USPTO Patent Center steps remain in `PATENT-CENTER-WALKTHROUGH.md`.
+- Added a workflow that closes pull requests from outside contributors and points them to Issues; README says this is a distribution repository.
+- Repository links and install commands now point to the planned public repository, `PatentPartner-ai/patentpartner-plugin`.
+- New README and setup guide with install steps for Claude Code, Cursor, Claude Desktop and other Agent Plugins clients.
+
+## 0.3.0 — 2026-11-09
+
+- Added `patentpartner-provisional-filing`: prepares a local U.S. provisional patent filing packet and USPTO Patent Center setup checklist (`~/patentpartner-filings/<project>-<YYYY-MM-DD>/`). Covers pre-filing `DATES.md` intake, personal `uspto.gov` and ID.me verification, Patent Center registration (independent inventor, registered practitioner, and sponsored support-staff paths), Customer Number setup (`Form PTO/SB/125` vs. online), applicant representation and signature rules (`37 C.F.R. §§ 1.31–1.33(b), 1.42(d)` and `MPEP § 605.01`), small vs. micro entity eligibility and error correction (`37 C.F.R. §§ 1.27, 1.29(a)–(k)`), public provisional forms (`Form PTO/SB/16`, `Form PTO/AIA/14` / Web ADS, `Form PTO/SB/15A`, `Form PTO/SB/15B`), government-interest specification requirements (`35 U.S.C. § 202(c)(6)`, `MPEP § 310`), foreign-filing licenses (`35 U.S.C. §§ 184–185`, `37 C.F.R. § 5.11`), `35 U.S.C. §§ 112(a), 119(e)` support and unresolved-gap preservation, USPTO fee tables and electronic 75% sheet equivalency (`37 C.F.R. §§ 1.16–1.18, 1.52(f)`), and post-filing completion, 12-month, weekend-rollover, 2-month restoration (`§ 1.78(b)`), delayed benefit-reference (`§ 1.78(c)`), and PCT priority (`PCT Rules 4.10, 26bis`) rules.
+- Uses no MCP tools by default, never collects credentials or ID documents, and does not file.
+- Revised after an outside method review.
+- Source-only: not yet run cold in a client session from this package.
+
+## 0.2.0 — 2026-11-09
+
+- Added `patentpartner-disclosure`: writes an invention disclosure from a code repository on the user's machine. Lists the dates that affect patent rights, records ownership facts, ranks mechanisms first by whether they are specific to the codebase and then by whether a rebuild would have to copy them, describes each at three levels of breadth, tags every statement not traced in the code, and keeps code names and withheld details in a local evidence file.
+- The skill uses no MCP tools and uploads nothing; the user uploads the disclosure in the app.
+- Revised after an outside method review on the same day.
+- Source-only: not yet run on a repository from this package.
+
+## 0.1.0 — 2026-11-09
+
+- Initial private Patent Partner plugin package.
+- Portable Agent Plugins, Claude Code and Cursor manifests using the existing remote MCP endpoint.
+- Setup, workspace inspection and explicitly confirmed run-control workflows.
+- Capability, provenance and release-status documentation with unverified client behavior called out.
