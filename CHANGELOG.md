@@ -3,6 +3,7 @@
 ## 0.5.1 — 2026-12-08
 
 - Moved the plugin into `plugin/` so the directory scans only plugin files; the repository's workflow and docs stay at the root.
+- Icon moved to `plugin/.claude-plugin/icon.png`, where the directory looks for it.
 - Removed the Cursor routing rule (`rules/`), the SVG icon and the root Agent Plugins manifest, which the Claude plugin directory refuses or ignores. The skills' own descriptions route requests.
 
 ## 0.5.0 — 2026-12-03

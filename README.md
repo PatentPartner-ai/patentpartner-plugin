@@ -75,7 +75,7 @@ patentpartner-plugin/
 │   ├── .claude-plugin/plugin.json    # Claude Code manifest
 │   ├── .cursor-plugin/plugin.json    # Cursor manifest
 │   ├── skills/                       # 2 skills (table above)
-│   ├── assets/icon.png               # Listing icon
+│   ├── .claude-plugin/icon.png       # Listing icon
 │   └── LICENSE
 ├── docs/                             # Setup, provenance, release status
 ├── .github/workflows/                # Closes outside pull requests, points to Issues
