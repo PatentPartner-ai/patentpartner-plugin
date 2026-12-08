@@ -17,9 +17,9 @@ claude plugin marketplace add PatentPartner-ai/patentpartner-plugin
 claude plugin install patentpartner@patentpartner
 ```
 
-**Cursor:** copy this repository to `~/.cursor/plugins/local/patentpartner` and reload Cursor.
+**Cursor:** copy the `plugin/` folder into Cursor's local plugins folder and reload Cursor.
 
-**Claude Desktop / claude.ai:** zip a skill folder (for example `skills/patentpartner-disclosure/`) and upload it under Settings > Capabilities > Skills.
+**Claude Desktop / claude.ai:** zip a skill folder (for example `plugin/skills/patentpartner-disclosure/`) and upload it under Settings > Capabilities > Skills.
 
 **Other tools:** point your tool's plugin loader at this repository, or copy a skill folder.
 
@@ -70,23 +70,23 @@ Markdown and JSON only. No scripts, no dependencies, no build.
 
 ```text
 patentpartner-plugin/
-├── plugin.json                    # Portable Agent Plugins manifest
-├── .claude-plugin/plugin.json     # Claude Code manifest
-├── .claude-plugin/marketplace.json  # Claude marketplace definition
-├── .cursor-plugin/plugin.json     # Cursor manifest
-├── skills/                        # 2 skills (table above)
-├── assets/icon.svg, icon.png     # Listing icon (draft)
-├── rules/patentpartner-routing.mdc  # Routes patent requests to the right skill
-├── docs/                          # Setup, provenance, release status
-├── .github/workflows/             # Closes outside pull requests, points to Issues
-├── LICENSE                        # Apache-2.0
+├── .claude-plugin/marketplace.json   # Claude marketplace definition
+├── plugin/                           # The plugin itself
+│   ├── .claude-plugin/plugin.json    # Claude Code manifest
+│   ├── .cursor-plugin/plugin.json    # Cursor manifest
+│   ├── skills/                       # 2 skills (table above)
+│   ├── assets/icon.png               # Listing icon
+│   └── LICENSE
+├── docs/                             # Setup, provenance, release status
+├── .github/workflows/                # Closes outside pull requests, points to Issues
 ├── CHANGELOG.md
+├── LICENSE
 └── README.md
 ```
 
 ## Development
 
-Run `claude plugin validate .` and keep the plugin name, version and links consistent across the three manifests. See [release status](docs/release-status.md) for what has been checked and what remains before a public release. The repository layout follows [CellCog's plugin](https://github.com/CellCog/cellcog-plugin); see [provenance](docs/provenance.md).
+Run `claude plugin validate plugin --profile directory` and keep the plugin name, version and links consistent across the manifests. See [release status](docs/release-status.md) for what has been checked and what remains before a public release. The repository layout follows [CellCog's plugin](https://github.com/CellCog/cellcog-plugin); see [provenance](docs/provenance.md).
 
 ## Feedback
 

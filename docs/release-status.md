@@ -19,7 +19,7 @@ Version: **0.5.0 — skills-only build for the first Claude plugin directory lis
 - Portable `plugin.json` passes the published Agent Plugins 1.0 JSON Schema (no `mcp.json` since v0.4.0).
 - Claude Code 2.1.310 accepts the plugin and marketplace manifests. Directory checks pass with the Apache-2.0 license; passing manifest validation is not a public-directory acceptance.
 - All JSON and skill/rule/command YAML frontmatter parse; local documentation links resolve inside the package.
-- Plugin name and version agree across the host manifests. Two skills and one routing rule are present (v0.5.0 removed the setup, workspace and run skills and the setup command, which need a connector).
+- Plugin name and version agree across the host manifests. Two skills are present, in `plugin/` (v0.5.0 removed the setup, workspace and run skills; v0.5.1 removed the routing rule and moved the plugin into `plugin/`).
 - The package inventory contains only Markdown/MDC and JSON content plus `.gitignore`; no application source, credentials, account IDs, personal filesystem paths, dependency trees or browser captures are included.
 
 ## Local preparation skills (added in 0.2.0 and 0.3.0)
