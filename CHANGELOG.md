@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2 — 2026-12-08
+
+Changes from the first Tessl trial (SKIL-496):
+- `patentpartner-provisional-filing`: moved `PATENT-CENTER-WALKTHROUGH.md` into `references/`, and the not-legal-advice and check-current-fees warnings are now one standard notice, given once in the response and once per written file.
+- `patentpartner-disclosure`: explicit rule that no secret value (from `.env`, credential files, keys or tokens) goes into any output file, `EVIDENCE-MAP.md` included, or the chat.
+
 ## 0.5.1 — 2026-12-08
 
 - Moved the plugin into `plugin/` so the directory scans only plugin files; the repository's workflow and docs stay at the root.

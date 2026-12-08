@@ -19,7 +19,7 @@ This skill handles the administrative setup, public forms worksheet, and pre-upl
 - **Information only, not legal advice.** Patent Partner is drafting software, not a law firm. Neither Patent Partner nor this skill gives legal advice, creates an attorney-client relationship, or files applications at the USPTO.
 - **No legal conclusions.** State the rules, forms, fees, and facts on the record. Never write "patentable", "novel", "infringe", "you own this", "you qualify for micro entity", or "your filing date is safe". Decisions about whether and when to file, who the inventors, applicant, or owner are, whether an assignment is needed, and which entity status applies belong to the user or a registered patent practitioner.
 - **No credential or identity handling.** Never ask for, accept, store, or relay passwords, multi-factor authentication codes, government ID images, ID.me links, tax returns, social security numbers, or payment details. The user completes every sign-in, ID.me verification, form signature, and Patent Center upload themselves in their own browser.
-- **As-of date and re-check rule.** The USPTO rules, form numbers, and fee amounts in this skill reflect official `uspto.gov` and `ecfr.gov` sources checked through **November 2026** (fee schedule amounts effective January 19, 2025 under `89 FR 91898`, page last updated August 14, 2026; micro-entity income cap updated September 15, 2026). The USPTO updates Patent Center workflows, forms, and fees regularly (fees often change in October, and the micro-entity income cap changes every September or October). Always state the checked date and tell the user to confirm the current rule and fee on the linked USPTO page before paying a fee or submitting a filing.
+- **As-of date and re-check rule.** The USPTO rules, form numbers, and fee amounts in this skill reflect official `uspto.gov` and `ecfr.gov` sources checked through **November 2026** (fee schedule amounts effective January 19, 2025 under `89 FR 91898`, page last updated August 14, 2026; micro-entity income cap updated September 15, 2026). The USPTO updates Patent Center workflows, forms, and fees regularly (fees often change in October, and the micro-entity income cap changes every September or October). **The standard notice.** Say this once near the top of your response and once at the top of each written file, and do not repeat it elsewhere: "Information only, not legal advice. Rules and fees checked November 2026 (record any date you rechecked); confirm the current rule and fee on the linked USPTO page before paying or filing."
 
 ## Who sees what
 
@@ -43,7 +43,7 @@ If the user asks only a question (for example, "how do I set up a USPTO account?
 
 ## Patent Center walkthrough
 
-When the user is ready to enter the application in Patent Center, follow the [Patent Center walkthrough](PATENT-CENTER-WALKTHROUGH.md). For **Attorney docket #**, use the filer's existing docket convention or leave the optional field blank.
+When the user is ready to enter the application in Patent Center, follow the [Patent Center walkthrough](references/PATENT-CENTER-WALKTHROUGH.md). For **Attorney docket #**, use the filer's existing docket convention or leave the optional field blank.
 
 ## Pre-filing dates intake
 
@@ -195,7 +195,7 @@ Write `FILING-PACKAGE-CHECKLIST.md` with three sections:
 
 Include this exact as-of notice above the table:
 
-> **USPTO fees as published on the USPTO fee schedule (`https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule`, page last updated August 14, 2026) and in `37 C.F.R. §§ 1.16–1.18`, checked November 2026.** The current filing, search, and examination amounts took effect January 19, 2025 (`89 FR 91898`). USPTO fees often change in October; confirm current amounts on the live fee schedule before paying.
+> **USPTO fees as published on the USPTO fee schedule (`https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule`, page last updated August 14, 2026) and in `37 C.F.R. §§ 1.16–1.18`, checked November 2026.** The current filing, search, and examination amounts took effect January 19, 2025 (`89 FR 91898`).
 
 | Fee item (`37 C.F.R. §`) | Large (undiscounted) | Small (`§ 1.27`) | Micro (`§ 1.29`) | Notes |
 | --- | --- | --- | --- | --- |
@@ -251,7 +251,7 @@ Before submission, explain that electronic receipt dates in Patent Center use **
 ## 6. Check before handing over
 
 - Identify **November 2026** as this skill's source baseline, and separately record the actual date and sources rechecked during the current execution. Never state that a rule, fee, form, or workflow was freshly verified unless its live source was retrieved and checked during this execution; otherwise label it baseline information requiring current confirmation on the linked USPTO page.
-- The **not-legal-advice** statement and the **re-check live USPTO pages before paying or filing** notice appear near the top of the response and in the written files.
+- The standard notice (see "What this is and is not") appears once near the top of the response and once at the top of each written file.
 - The `37 C.F.R. § 1.31` practitioner requirement is stated clearly whenever a juristic entity (LLC/corporation) is the applicant or any applicant is foreign-domiciled, along with the `MPEP § 605.01` distinction between applicant and owner.
 - No legal conclusions ("patentable", "novel", "infringe", "you own this", "you qualify") appear.
 - No passwords, MFA codes, ID.me links/documents, tax returns, or payment details were requested or stored.
@@ -262,7 +262,7 @@ Before submission, explain that electronic receipt dates in Patent Center use **
 
 Give the user, in order:
 1. Their applicable setup path (Path A or Path B) and any representation requirement triggered under `37 C.F.R. § 1.31`.
-2. Which public USPTO forms apply (`Form PTO/AIA/14` Web ADS or `Form PTO/SB/16`, plus `Form PTO/SB/15A` or `15B` if micro entity) and the provisional filing fee at the three tiers ($325 / $130 / $65 as of November 2026, with the re-check reminder).
+2. Which public USPTO forms apply (`Form PTO/AIA/14` Web ADS or `Form PTO/SB/16`, plus `Form PTO/SB/15A` or `15B` if micro entity) and the provisional filing fee at the three tiers ($325 / $130 / $65 as of November 2026).
 3. The paths of any local worksheet files written (`~/patentpartner-filings/<project>-<YYYY-MM-DD>/`) and whether storage sync status was checked.
 4. Where their technical package stands: if they need a disclosure from code, point to [`patentpartner-disclosure`](../patentpartner-disclosure/SKILL.md); if they are ready to draft or retrieve their Specification, Claims, and Figures, point to [Patent Partner](https://patentpartner.ai).
 

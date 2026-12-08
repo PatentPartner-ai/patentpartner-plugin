@@ -15,6 +15,7 @@ Think of it as the paper the repository never had. A research paper is a disclos
 - It always produces a disclosure. Any system someone spent months building has a specific way of doing something. The job is to find it and describe it well. If the best candidate is thin, write it anyway and say what is thin at the top of the file.
 - It does no prior-art search and must not promise the user that one will happen. A search query that describes an unfiled invention tells a third party what it is, so do not look anything up on the web for this task.
 - It does not file anything and it is not legal advice.
+- **No secret values in any output.** Never copy a value from `.env` files, credential files, private keys, secret stores or tokens into any file this skill writes, including `EVIDENCE-MAP.md` and other internal notes, or into the chat. If a secret file was opened by mistake, name only the kind of value (for example "a signing key") and mark it withheld.
 
 ## Who sees what
 
@@ -168,7 +169,7 @@ The user may want to keep a detail secret, such as a tuned constant or a data so
 
 - Every step names who performs it, its input, its action and its output, and no step uses a thing that was never introduced.
 - The broad level states the linking relationship, and each narrower level is still true of the one above it.
-- Every name in the code-name table is absent from each `DISCLOSURE` file, including case and spacing variants. So are file paths, internal hostnames, keys, tokens, email addresses and customer names. Then read the prose once for wording that identifies a customer or gives away a withheld detail.
+- Every name in the code-name table is absent from each `DISCLOSURE` file, including case and spacing variants. So are file paths, internal hostnames, keys, tokens, email addresses and customer names. No secret value appears in any file this skill wrote, `EVIDENCE-MAP.md` included. Then read the prose once for wording that identifies a customer or gives away a withheld detail.
 - Every effect is marked measured or expected, and every statement not traced in the code carries a tag.
 - Every withheld detail appears as a gap in the disclosure and in open points.
 - The words "patentable", "novel", "infringe" and "own" as a conclusion do not appear.
