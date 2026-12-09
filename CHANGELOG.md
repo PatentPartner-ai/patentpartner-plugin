@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.3 — 2026-12-09
+
+Split the long skill files (SKIL-496, change 2). Each `SKILL.md` is now the step outline; the detail moved, word for word, into `references/`:
+- `patentpartner-disclosure`: `DATES-CHECKLIST.md` (events, ownership facts and the note for the top of `DATES.md`) and `DISCLOSURE-TEMPLATE.md` (the thirteen sections, status tags and how to leave things out).
+- `patentpartner-provisional-filing`: `ACCOUNT-SETUP.md`, `ENTITY-STATUS.md`, `FORMS-AND-TECHNICAL-PACKAGE.md`, `FORMS-WORKSHEET.md`, `FEES-AND-PRE-UPLOAD.md`, `POST-FILING-CALENDAR.md` and `SOURCES.md`.
+- No rule, fee, date or citation changed.
+
 ## 0.5.2 — 2026-12-08
 
 Changes from the first Tessl trial (SKIL-496):

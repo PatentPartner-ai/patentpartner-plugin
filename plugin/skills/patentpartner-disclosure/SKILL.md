@@ -51,25 +51,12 @@ Record in `EVIDENCE-MAP.md`:
 
 Write `DATES.md` before looking for inventions, because timing and ownership can matter more than any candidate.
 
-**Events.** One row per event: what kind (public, public use, offer to sell, sale, shared in confidence), the date or the range it falls in, who saw it and on what terms, which version or feature was involved, and where you saw the evidence. Look for:
+Follow [references/DATES-CHECKLIST.md](references/DATES-CHECKLIST.md). In short:
 
-- the repository or any part of it being public, now or earlier (hosting visibility, forks, mirrors)
-- a package, container or app-store release, under any name the project has used
-- a launch, blog post, docs page, talk, demo or video
-- customers or testers using it, with or without a confidentiality agreement
-- any offer to sell, paid pilot or sale. Record the offer, the start of use and the invoice as separate dates
-
-A tag or commit date is not a publication date. Record what the evidence shows and no more.
-
-**Ownership facts.** No conclusions. For each person who designed the parts in question: employee, contractor or founder at the time; whether a written invention assignment to the company exists; whether any of it was built while employed elsewhere or with another company's equipment or information. Also the repository's own license and whether the code was ever released under it, and the license of any open-source code inside a mechanism.
-
-Look in the repo first: release tags, changelogs, publish workflows, package metadata, license files. Then ask the user once, as one short checklist covering the event kinds and the ownership facts, and invite them to point at records. Do not turn each missing field into its own question. If they do not answer, mark those rows unknown and continue. "None found" is not "none happened".
-
-After step 3, come back and note which candidate each event involved. A release that predates a mechanism did not disclose it.
-
-Put this note at the top of the file, unchanged:
-
-> Making an invention public, using it publicly, selling it or offering it for sale can limit or end patent rights. In the United States there is a one-year exception for some of the inventor's own disclosures. It is not a general year to wait, and it generally does not protect against what others publish independently. Sales under a confidentiality agreement can count. Other countries' rules differ and are often stricter. This file records dates and facts only. It does not set a deadline or say whether rights remain; a patent attorney or agent decides that.
+- One row per event (public, public use, offer to sell, sale, shared in confidence) with its date or range, who saw it and on what terms, the version involved and where the evidence is. A tag or commit date is not a publication date.
+- Ownership facts per designer, recorded with no conclusions.
+- Look in the repo first, then ask the user once, as one short checklist. Unanswered rows stay unknown; "none found" is not "none happened".
+- The note in that file goes at the top of `DATES.md`, unchanged. After step 3, link each event to the candidate it involved.
 
 ## 3. Find the mechanisms
 
@@ -141,29 +128,7 @@ The example is deliberately ordinary. The levels are the point.
 
 ## 5. Write the disclosure
 
-Plain prose, functional names, no source code, no secrets, no customer names. Start the file with one line, **What is thin**, naming the weakest points (for example "effect not measured", "one essential detail withheld", "only one way of doing step 3 is known"). Then these sections, in order:
-
-1. **Title.** What it does, in under twelve words.
-2. **Problem.** The technical problem, and what happens without this.
-3. **Earlier approaches.** How the problem was handled before, here or generally, and where that falls short. Include approaches the team tried and dropped.
-4. **What it does.** The three levels.
-5. **How it works, step by step.** Numbered steps. For each: which part of the system performs it, what comes in, what is done, what state it reads or changes, what goes out, and which earlier step it depends on. Mark each step as fixed logic, done by a model, or done by an outside service. Then one worked trace through the steps, including what happens on a retry or failure; if the values in it are made up, say "illustrative". A drafter turns the steps into a flowchart and the parts into a block diagram.
-6. **Models.** Only if a machine-learning model is involved. If the effect comes from how the model is prepared, trained, calibrated or adjusted over time, describe those operations as steps, including the data representation and the update rule. If the model is a replaceable component, say what goes in, what comes out and what checks the output. If only an interface is visible, say the internals are unavailable; do not guess them.
-7. **Essential and optional.** Include which version the team prefers and why, if they have a preference.
-8. **Other ways to do each step.** Give alternatives where real ones exist, taken first from config options and reverted approaches. Label each one: in the code, described by a person, tried and dropped, or proposed by you. For each, state the relationship and conditions it has to preserve. Do not list a substitute that only shares the purpose. If no alternative keeps the guarantee, say so.
-9. **Effect.** "Measured" needs a recorded result from a run of the version described, with the baseline, the workload and the conditions. Test code, an assertion or a target is not a measurement. Otherwise write "expected" and give the reason.
-10. **Comparison candidate.** From step 4, with its label.
-11. **Where it shows.** The clone-test answer: what someone outside could observe, and what that does and does not distinguish.
-12. **Who contributed what.** For each essential step and for the combination as a whole: the technical instruction or decision each person gave, when, and where that is recorded. Record separately what an AI tool proposed, what a person then selected or changed, and who only implemented. Do not infer who conceived anything from account ownership, commit authorship, a general goal such as "make it faster", or acceptance of generated code. Leave gaps and conflicts visible.
-13. **Open points.** Everything assumed, estimated, unknown or withheld, one line each.
-
-**Mark the status of what you write.** A statement with no tag means you traced it in the code at the pinned commit. Tag anything else where it appears: (docs only), (told by the user), (proposed), (unknown). The tags go in the uploaded file, because the drafting step fills gaps it cannot see.
-
-Length follows the invention; three to six pages is typical. Write enough that a person who works in the field could build it from the text. Claims have to be supported by the application as filed, and this document is where that support starts.
-
-### Leaving things out
-
-The user may want to keep a detail secret, such as a tuned constant or a data source. Keep the detail itself only in `EVIDENCE-MAP.md`. In the disclosure, mark the gap at the statement it affects and again in open points: say what kind of thing is withheld and which step depends on it, without revealing it. Do not replace it with an account of how it works, and do not invent a substitute. A reworded secret is still the secret: "four of every five" gives away 0.8. Tell the user plainly that leaving out technical detail can limit what a later application can support, and that the effect of a withheld detail is a question for their practitioner.
+Write each `DISCLOSURE-<n>-<short-name>.md` from [references/DISCLOSURE-TEMPLATE.md](references/DISCLOSURE-TEMPLATE.md). In short: plain prose, functional names, no source code, no secrets, no customer names. Open with a **What is thin** line, then thirteen sections in order (title, problem, earlier approaches, the three levels, numbered steps with a worked trace, models, essential and optional, other ways, effect, comparison candidate, where it shows, who contributed what, open points). Tag every statement you did not trace in the code: (docs only), (told by the user), (proposed), (unknown). If the user withholds a detail, mark the gap without revealing or replacing it, as the template's "Leaving things out" says.
 
 ## 6. Check before handing over
 

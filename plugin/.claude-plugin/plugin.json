@@ -1,7 +1,7 @@
 {
   "name": "patentpartner",
   "displayName": "Patent Partner",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Turn a code repository into an invention disclosure and prepare a U.S. provisional patent filing packet, ready for drafting in Patent Partner.",
   "author": {
     "name": "Patent Gravity LLC"
