@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.5 — 2026-12-09
+
+Fixes for the small misses in the Claude test of v0.5.4 (SKIL-496):
+- `patentpartner-disclosure`: `CANDIDATES.md` and `EVIDENCE-MAP.md` go in a separate internal folder, so they cannot be uploaded with the disclosure by mistake.
+- `patentpartner-disclosure`: no "known", "standard" or "well known" judgments about the mechanism, no dates computed from events, and outside services are described by inputs, outputs and checks, with their internals said to be unavailable.
+- `patentpartner-provisional-filing`: no dates computed from pre-filing events. The higher-education micro basis is stated as limited to U.S. institutions (`20 U.S.C. § 1001(a)`), and a foreign-university employer is recorded and flagged for a practitioner, without deciding entity status.
+
 ## 0.5.4 — 2026-12-09
 
 Fixes for the two misses in the SKIL-496 rerun, in `patentpartner-disclosure`:
