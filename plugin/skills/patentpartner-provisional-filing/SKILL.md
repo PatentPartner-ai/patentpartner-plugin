@@ -49,7 +49,7 @@ When the user is ready to enter the application in Patent Center, follow the [Pa
 
 Before presenting a packet as ready for user review, read the authorized `DATES.md` (if [`patentpartner-disclosure`](../patentpartner-disclosure/SKILL.md) was run) or ask for equivalent event dates. Preserve links between each event, disclosed subject matter, and candidate version. Include publications, demos, public uses, commercial offers/sales, and confidentiality facts; "not found" is not "did not occur."
 
-Explain that `35 U.S.C. § 102(b)(1)` provides limited inventor-originated exceptions, not a general safe year to wait. Confidential sales can matter, independent third-party disclosures can matter, and filing a new provisional does not reset an earlier disclosure's clock. Flag dated events and unknowns for prompt practitioner review without declaring rights preserved or lost.
+Explain that `35 U.S.C. § 102(b)(1)` provides limited inventor-originated exceptions, not a general safe year to wait. Confidential sales can matter, independent third-party disclosures can matter, and filing a new provisional does not reset an earlier disclosure's clock. Flag dated events and unknowns for prompt practitioner review without declaring rights preserved or lost. Give each event's date and the rule; do not compute a date from an event (such as one year after it) or say when any period ends.
 
 ## 1. Check USPTO account, role, and representation rules
 

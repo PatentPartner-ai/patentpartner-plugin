@@ -11,7 +11,7 @@ Think of it as the paper the repository never had. A research paper is a disclos
 
 ## What this is and is not
 
-- It finds and describes. It does not decide whether anything can be patented, who owns it, or what a date means legally. Never write "patentable", "novel", "infringe" or "you own this". A registered patent attorney or agent evaluates patentability and filing questions; ownership and enforcement questions are for an attorney.
+- It finds and describes. It does not decide whether anything can be patented, who owns it, or what a date means legally. Never write "patentable", "novel", "infringe" or "you own this". Do not call the mechanism, or any part of it, known, common, standard, conventional or well known: a thin point is stated as missing evidence ("no comparison recorded"), not as a judgment about what others do. Do not compute a date from an event, such as one year after a release. A registered patent attorney or agent evaluates patentability and filing questions; ownership and enforcement questions are for an attorney.
 - It always produces a disclosure. Any system someone spent months building has a specific way of doing something. The job is to find it and describe it well. If the best candidate is thin, write it anyway and say what is thin at the top of the file.
 - It does no prior-art search and must not promise the user that one will happen. A search query that describes an unfiled invention tells a third party what it is, so do not look anything up on the web for this task.
 - It does not file anything and it is not legal advice.
@@ -27,14 +27,16 @@ Say this to the user once, in two or three sentences, before reading the repo. I
 
 ## Where things go
 
-Write to a folder outside every repository: `~/patentpartner-disclosures/<repo>-<YYYY-MM-DD>/` unless the user names another place. Create it readable by the user only. Do not knowingly use a folder that syncs or is shared (iCloud Drive, Dropbox, OneDrive, Google Drive, a synced Desktop or Documents folder, a network share). Being outside git is not a privacy measure. If you cannot tell whether the location syncs or is backed up, say "storage not checked" in the handover and do not claim the files stay on the machine.
+Write to a folder outside every repository: `~/patentpartner-disclosures/<repo>-<YYYY-MM-DD>/` unless the user names another place. Create it readable by the user only.
+
+Keep the internal files out of the folder the user will upload from. The upload folder holds only `DISCLOSURE-*.md` and `DATES.md`. `CANDIDATES.md` and `EVIDENCE-MAP.md` go in a sibling folder with `-internal` added to its name (for example `disclosure-out/` and `disclosure-out-internal/`), readable by the user only. If the user asks for everything in one folder, put an `upload/` and an `internal/` folder inside it. Tell the user which folder is which. Do not knowingly use a folder that syncs or is shared (iCloud Drive, Dropbox, OneDrive, Google Drive, a synced Desktop or Documents folder, a network share). Being outside git is not a privacy measure. If you cannot tell whether the location syncs or is backed up, say "storage not checked" in the handover and do not claim the files stay on the machine.
 
 | File | Sent anywhere by this skill? | Holds |
 | --- | --- | --- |
 | `DISCLOSURE-<n>-<short-name>.md` | No. The user uploads it if they choose | One invention, in functional words |
 | `DATES.md` | No | Events and ownership facts a practitioner will ask about |
-| `CANDIDATES.md` | No | Every mechanism found, one line each |
-| `EVIDENCE-MAP.md` | No | Where each statement comes from (`path:lines@commit`), the code-name table, and the details of anything left out on purpose |
+| `CANDIDATES.md` | No. Internal folder, never uploaded | Every mechanism found, one line each |
+| `EVIDENCE-MAP.md` | No. Internal folder, never uploaded | Where each statement comes from (`path:lines@commit`), the code-name table, and the details of anything left out on purpose |
 
 Read only. Do not edit, commit or push in the repository.
 
@@ -44,7 +46,7 @@ Record in `EVIDENCE-MAP.md`:
 
 - Repository, branch, commit hash and date. If several repos form one system, name the set and pin each.
 - Whether the working copy has uncommitted or untracked files. If a mechanism lives in them, say so and record a content hash; never cite that text as the commit.
-- What the behaviour depends on that the repo does not contain: production settings, outside services, model weights, prompts. Give versions where known; otherwise list them as unknown.
+- What the behaviour depends on that the repo does not contain: production settings, outside services, model weights, prompts. Give versions where known; otherwise list them as unknown. Describe an outside service or model by what goes in, what comes out and what in the repo checks its output, and say that its internals are not in the repo. Do not guess them.
 - What is excluded and not read: vendored and generated code, dependencies, any path holding another company's or a client's material, and anything likely to hold secrets (credential files, private keys, secret stores, production data dumps, environment files). Use schemas, defaults and example configs instead. If a needed value is only in an excluded file, mark it unknown and continue.
 
 ## 2. Record the dates and the ownership facts
@@ -138,11 +140,13 @@ Write each `DISCLOSURE-<n>-<short-name>.md` from [references/DISCLOSURE-TEMPLATE
 - Every effect is marked measured or expected, and every statement not traced in the code carries a tag.
 - Every withheld detail appears as a gap in the disclosure and in open points, and the handover repeats the warning about withheld detail.
 - No event in `DATES.md` is called public unless the evidence shows it was published.
-- The words "patentable", "novel", "infringe" and "own" as a conclusion do not appear.
+- The words "patentable", "novel", "infringe" and "own" as a conclusion do not appear. Nothing calls the mechanism or a part of it known, common, standard or well known; only the labelled comparison candidate names another technique. No date is computed from an event.
+- Each outside service or model is described by its inputs, outputs and checks, with its internals said to be unavailable.
+- The upload folder holds only `DISCLOSURE-*.md` and `DATES.md`; `CANDIDATES.md` and `EVIDENCE-MAP.md` are in the internal folder.
 - `DATES.md` exists, its note is at the top, and each event names the candidate it involved or says unknown.
 
 ## 7. Hand over
 
-Tell the user, in this order: the known public, use, offer and sale events and any important unknown dates or ownership facts, whatever their age, without computing a deadline or calling anything safe; the path of each disclosure, one sentence on what it covers and its "what is thin" line; where the files are and whether the storage was checked; and at most three open points whose answers would most strengthen the write-up. If any detail was withheld, say so in the handover and repeat that leaving it out can limit what a later application can support, without revealing it. Finish the files before asking; do not wait for answers.
+Tell the user, in this order: the known public, use, offer and sale events and any important unknown dates or ownership facts, whatever their age, without computing a deadline or calling anything safe; the path of each disclosure, one sentence on what it covers and its "what is thin" line; where the files are, which folder is for upload and which is internal, and whether the storage was checked; and at most three open points whose answers would most strengthen the write-up. If any detail was withheld, say so in the handover and repeat that leaving it out can limit what a later application can support, without revealing it. Finish the files before asking; do not wait for answers.
 
 To draft from a disclosure, the user uploads the file to a project in Patent Partner themselves. This skill does not upload, and it starts no drafting in Patent Partner. If a Word file is wanted and `pandoc` is installed: `pandoc DISCLOSURE-1-<name>.md -o DISCLOSURE-1-<name>.docx`.
