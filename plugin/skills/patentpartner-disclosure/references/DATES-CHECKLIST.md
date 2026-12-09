@@ -10,7 +10,7 @@ Used by step 2 of `patentpartner-disclosure`. Write `DATES.md` with what this fi
 - customers or testers using it, with or without a confidentiality agreement
 - any offer to sell, paid pilot or sale. Record the offer, the start of use and the invoice as separate dates
 
-A tag or commit date is not a publication date. Record what the evidence shows and no more.
+A tag or commit date is not a publication date. Record what the evidence shows and no more. Call a release or version public only when evidence shows it was published (for example a registry page, a public download or a dated public listing); otherwise record its kind as "publication unconfirmed".
 
 **Ownership facts.** No conclusions. For each person who designed the parts in question: employee, contractor or founder at the time; whether a written invention assignment to the company exists; whether any of it was built while employed elsewhere or with another company's equipment or information. Also the repository's own license and whether the code was ever released under it, and the license of any open-source code inside a mechanism.
 

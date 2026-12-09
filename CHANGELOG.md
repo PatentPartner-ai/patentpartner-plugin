@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.4 — 2026-12-09
+
+Fixes for the two misses in the SKIL-496 rerun, in `patentpartner-disclosure`:
+- The handover repeats that leaving out a withheld detail can limit what a later application can support.
+- A release is recorded as public only when evidence shows it was published; otherwise "publication unconfirmed".
+
 ## 0.5.3 — 2026-12-09
 
 Split the long skill files (SKIL-496, change 2). Each `SKILL.md` is now the step outline; the detail moved, word for word, into `references/`:

@@ -53,7 +53,7 @@ Write `DATES.md` before looking for inventions, because timing and ownership can
 
 Follow [references/DATES-CHECKLIST.md](references/DATES-CHECKLIST.md). In short:
 
-- One row per event (public, public use, offer to sell, sale, shared in confidence) with its date or range, who saw it and on what terms, the version involved and where the evidence is. A tag or commit date is not a publication date.
+- One row per event (public, public use, offer to sell, sale, shared in confidence) with its date or range, who saw it and on what terms, the version involved and where the evidence is. A tag or commit date is not a publication date, and a release is not "public" without evidence that it was published.
 - Ownership facts per designer, recorded with no conclusions.
 - Look in the repo first, then ask the user once, as one short checklist. Unanswered rows stay unknown; "none found" is not "none happened".
 - The note in that file goes at the top of `DATES.md`, unchanged. After step 3, link each event to the candidate it involved.
@@ -136,12 +136,13 @@ Write each `DISCLOSURE-<n>-<short-name>.md` from [references/DISCLOSURE-TEMPLATE
 - The broad level states the linking relationship, and each narrower level is still true of the one above it.
 - Every name in the code-name table is absent from each `DISCLOSURE` file, including case and spacing variants. So are file paths, internal hostnames, keys, tokens, email addresses and customer names. No secret value appears in any file this skill wrote, `EVIDENCE-MAP.md` included. Then read the prose once for wording that identifies a customer or gives away a withheld detail.
 - Every effect is marked measured or expected, and every statement not traced in the code carries a tag.
-- Every withheld detail appears as a gap in the disclosure and in open points.
+- Every withheld detail appears as a gap in the disclosure and in open points, and the handover repeats the warning about withheld detail.
+- No event in `DATES.md` is called public unless the evidence shows it was published.
 - The words "patentable", "novel", "infringe" and "own" as a conclusion do not appear.
 - `DATES.md` exists, its note is at the top, and each event names the candidate it involved or says unknown.
 
 ## 7. Hand over
 
-Tell the user, in this order: the known public, use, offer and sale events and any important unknown dates or ownership facts, whatever their age, without computing a deadline or calling anything safe; the path of each disclosure, one sentence on what it covers and its "what is thin" line; where the files are and whether the storage was checked; and at most three open points whose answers would most strengthen the write-up. Finish the files before asking; do not wait for answers.
+Tell the user, in this order: the known public, use, offer and sale events and any important unknown dates or ownership facts, whatever their age, without computing a deadline or calling anything safe; the path of each disclosure, one sentence on what it covers and its "what is thin" line; where the files are and whether the storage was checked; and at most three open points whose answers would most strengthen the write-up. If any detail was withheld, say so in the handover and repeat that leaving it out can limit what a later application can support, without revealing it. Finish the files before asking; do not wait for answers.
 
 To draft from a disclosure, the user uploads the file to a project in Patent Partner themselves. This skill does not upload, and it starts no drafting in Patent Partner. If a Word file is wanted and `pandoc` is installed: `pandoc DISCLOSURE-1-<name>.md -o DISCLOSURE-1-<name>.docx`.
