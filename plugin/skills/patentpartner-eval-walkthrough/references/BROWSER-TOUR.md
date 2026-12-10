@@ -1,6 +1,6 @@
-# The same audit in a plain chat tab
+# A shorter audit in a plain chat tab
 
-For a user with no agent that can open files: they paste one piece at a time into whatever AI chat they already use, or read it themselves. The sample's files are public in this skill's [`samples/` folder](https://github.com/PatentPartner-ai/patentpartner-plugin/tree/main/plugin/skills/patentpartner-eval-walkthrough/samples): open a file there, copy it, and paste it where a prompt says so. Same five minutes, same checks, same offer at the end.
+For a user with no agent that can open files: they paste one piece at a time into whatever AI chat they already use, or read it themselves. The sample's files are public in this skill's [`samples/` folder](https://github.com/PatentPartner-ai/patentpartner-plugin/tree/main/plugin/skills/patentpartner-eval-walkthrough/samples): open a file there, copy it, and paste it where a prompt says so. This is a shorter audit than the agent version: it checks claim 1 and the gap list. It skips the dependent claims, the specification passages, the claim tree, the scorecard and the file hashes. Same offer at the end.
 
 Before the first prompt, tell the user: everything in the sample is public (built from open-licensed public material, named in the sample's `LICENSE-NOTICES.md`), and whatever they paste goes to the chat tool they use, under their own account settings. Patent Partner receives nothing.
 
