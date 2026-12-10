@@ -57,12 +57,13 @@ Upload the disclosure to a project at [patentpartner.ai](https://patentpartner.a
 | --- | --- |
 | `patentpartner-disclosure` | Reads your repository and writes an invention disclosure: the mechanisms specific to your code, each at three levels of breadth, plus the dates and ownership facts a practitioner will ask about |
 | `patentpartner-provisional-filing` | Walks through USPTO.gov, ID.me and Patent Center setup, applicant and entity status, the public provisional forms, and a pre-upload checklist |
+| `patentpartner-eval-walkthrough` | **Draft, no sample bundled yet.** A five-minute audit of a frozen Patent Partner sample case by your own agent: each claim limitation and the specification checked against the public source, the flagged gaps checked, and a scorecard |
 
-Both skills write to folders on your machine (`~/patentpartner-disclosures/` and `~/patentpartner-filings/`), outside every repository. Patent Partner receives a disclosure only when you upload it yourself. The USPTO receives a filing only when you sign in to Patent Center and submit it yourself.
+The first two skills write to folders on your machine (`~/patentpartner-disclosures/` and `~/patentpartner-filings/`), outside every repository. Patent Partner receives a disclosure only when you upload it yourself. The USPTO receives a filing only when you sign in to Patent Center and submit it yourself.
 
 ## Patent Partner connector
 
-A hosted Patent Partner connector, with your own Patent Partner sign-in, is planned. This package ships no connector; both skills work without one.
+A hosted Patent Partner connector, with your own Patent Partner sign-in, is planned. This package ships no connector; every skill works without one.
 
 ## What this plugin is not
 
@@ -82,7 +83,7 @@ patentpartner-plugin/
 ├── plugin/                           # The plugin itself
 │   ├── .claude-plugin/plugin.json    # Claude Code manifest
 │   ├── .cursor-plugin/plugin.json    # Cursor manifest
-│   ├── skills/                       # 2 skills (table above)
+│   ├── skills/                       # 3 skills (table above)
 │   ├── .claude-plugin/icon.png       # Listing icon
 │   └── LICENSE
 ├── docs/                             # Setup, provenance, release status

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — unreleased
+
+New skill, in draft:
+- `patentpartner-eval-walkthrough`: the user's own agent audits a frozen, unedited Patent Partner sample case built from public material. It checks each claim limitation and the specification against the source, checks that the flagged gaps are real and were not filled in, checks the claim tree, and gives a scorecard. It reads only the sample and sends nothing to Patent Partner.
+- No sample packet is bundled yet, so the skill cannot be used until one is added. `references/SAMPLE-PACKET.md` says what a packet must hold.
+
 ## 0.5.6 — 2026-12-10
 
 Fix from the first cold run on a real public repository, in both skills:
