@@ -25,7 +25,7 @@ This skill handles the administrative setup, public forms worksheet, and pre-upl
 
 Give the user this notice, word for word, as text they can read in the chat:
 
-> **Who sees what.** Your coding agent sends this conversation, and any local files it reads or writes, to its model provider under your own account settings; this skill adds no other destination. Patent Partner and the USPTO receive nothing from this skill: you sign in to the USPTO sites and upload your filing yourself.
+> **Who sees what.** Your coding agent sends this conversation, and any local files it reads or writes, to its model provider under your own account settings. This skill sends none of your details anywhere else: it may open public official pages, such as uspto.gov, to check a rule or fetch a blank form, without your invention details, names, addresses or financial facts. Patent Partner receives nothing from this skill, and you sign in to the USPTO sites and upload your filing yourself.
 
 Give it in two places: before collecting bibliographic or entity facts, and again as the first lines of the handover in step 7, above the standard notice. Give it at the handover even if it was already given at the start. In a run that produces a single reply, the handover is the only text the user sees, so a notice given only at the start never reaches them. It is a notice, not a gate: continue unless they say stop.
 
