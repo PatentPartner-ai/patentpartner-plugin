@@ -94,7 +94,7 @@ patentpartner-plugin/
 
 ## Development
 
-Run `claude plugin validate plugin --profile directory` and keep the plugin name, version and links consistent across the manifests. See [release status](docs/release-status.md) for what has been checked and what remains before a public release. See [provenance](docs/provenance.md) for where this package came from.
+Run `claude plugin validate plugin --profile directory` and keep the plugin name, version and links consistent across the manifests. See [release status](docs/release-status.md) for what has been checked and what is still open. See [provenance](docs/provenance.md) for where this package came from.
 
 ## Feedback
 
