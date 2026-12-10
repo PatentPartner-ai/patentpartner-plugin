@@ -1,0 +1,83 @@
+# The sample packet
+
+> **No packet is bundled yet.** This file is the contract a packet must meet before `patentpartner-eval-walkthrough` can ship. Build each packet once; the same files feed the web Sample Case and this skill. A packet lives in `samples/<packet_id>/` beside this skill's `SKILL.md`.
+
+## Rules for the packet
+
+- **Public source only.** Built from public material under an open license. Planned samples: **software**, the Jujutsu version-control repository (Apache-2.0, pinned `v0.48.0` at `7c41378`), using the disclosure already written for the public blog teardown; **hardware**, the open-hardware SO-ARM101 gripper disclosure and its CC BY 4.0 photograph. An issued patent can be added later as a third kind. No client text, client names, docket numbers or unpublished material anywhere in the packet, its file names or its manifest. Keep each source's license and attribution notice in the packet.
+- **Real, unedited output.** One Patent Partner run, pinned to a build, with every stage output saved as it came out. No hand edits, no re-runs merged in, no mock-ups, and no "illustrative" claims or excerpts prepared by hand (the blog teardown's Jujutsu claims 1-3 and paragraphs [0001]-[0004] are of that kind and cannot be used). If a stage output is not good, it stays as it is; that is what the audit is for.
+- **The input may have been edited; say so.** A disclosure that a person corrected before the run is a fair input (that is how practitioners work), but the manifest must record it (`input_edited_by_person: true`) and the skill tells the user.
+- **Issued-patent samples only:** the run's input is the patent's description and drawings; the issued claims are held back, stored as `06-ISSUED-CLAIMS.md`, and used only in step 5.
+- **Stable ids.** Source paragraphs carry ids (`[S001]` style; an issued patent keeps its own `[0001]` numbers). Claim limitations get ids such as `1a`, `1b`, `3a`. Every citation in the packet uses these ids.
+- **Outcome-level only.** No internal stage prompts, model names, model settings or pipeline recipes in any file. The manifest names the Patent Partner version, not how it works inside.
+
+## Files
+
+| File | Required | Holds |
+| --- | --- | --- |
+| `MANIFEST.json` | Yes | See below |
+| `00-SOURCE.md` | Yes | The run's input disclosure, exactly as uploaded, with paragraph ids added and nothing else changed |
+| `00-FIGURES/` | Hardware: yes | The reference photo or drawings the run used, with their license |
+| `01-UNDERSTOOD.md` | Yes | Patent Partner's Disclosure-stage output: What we understood / What is unclear / Questions for the inventor, unedited |
+| `02-CLAIMS.md` | Yes | Patent Partner's claim set, unedited |
+| `03-SUPPORT-TRACE.json` | Only if the app exported one | For each claim: its limitations (`id`, `text`) and the source paragraph ids Patent Partner cites for each. Exported as the app produced it, never built by hand afterwards. Without it the audit still runs: the user's agent finds the support itself and says the citations were not checked |
+| `04-SPECIFICATION.md` | Yes | Patent Partner's specification, unedited, with its own paragraph numbers |
+| `05-FIGURES/` | No | Patent Partner's figures and their descriptions, if the run produced them |
+| `06-ISSUED-CLAIMS.md` | Issued-patent samples only | The claims as issued, copied from the public USPTO record, with the source URL |
+| `07-SOURCE-PINS.md` | Software: yes | For each disclosure paragraph that describes code: repository, commit, file and line range |
+| `LICENSE-NOTICES.md` | Yes | The source's license and attribution text |
+
+## `MANIFEST.json`
+
+`files` lists every other file in the packet, including anything under `00-FIGURES/` and `05-FIGURES/`. The skill stops if a listed file is missing or its hash differs.
+
+```json
+{
+  "packet_id": "{{PACKET_ID}}",
+  "source": {
+    "kind": "public_repo | open_hardware | issued_patent",
+    "name": "{{SOURCE_NAME}}",
+    "license": "{{SPDX_ID}}",
+    "pinned_version": "{{TAG_AND_COMMIT_OR_PATENT_NUMBER}}",
+    "public_url": "{{URL}}",
+    "input_edited_by_person": true
+  },
+  "run": {
+    "patent_partner_version": "{{APP_VERSION_OR_BUILD_SHA}}",
+    "run_date": "{{YYYY-MM-DD}}",
+    "stages": ["disclosure", "claims", "specification"],
+    "edited_after_run": false,
+    "support_trace": "app_export | none",
+    "not_used_by_run": ["{{FOR EXAMPLE: drawings the run never saw}}"]
+  },
+  "files": {
+    "00-SOURCE.md": "sha256:{{HASH}}",
+    "01-UNDERSTOOD.md": "sha256:{{HASH}}",
+    "02-CLAIMS.md": "sha256:{{HASH}}",
+    "03-SUPPORT-TRACE.json": "sha256:{{HASH}}",
+    "04-SPECIFICATION.md": "sha256:{{HASH}}",
+    "07-SOURCE-PINS.md": "sha256:{{HASH}}",
+    "LICENSE-NOTICES.md": "sha256:{{HASH}}"
+  }
+}
+```
+
+## `03-SUPPORT-TRACE.json` shape
+
+```json
+{
+  "claims": [
+    {
+      "claim": 1,
+      "depends_on": null,
+      "limitations": [
+        { "id": "1a", "text": "{{LIMITATION TEXT}}", "cited_source": ["[0012]", "[0013]"] }
+      ]
+    }
+  ]
+}
+```
+
+## Adding another sample later
+
+A new sample needs: a public source under a license that allows the excerpts; a disclosure short enough to audit in minutes (roughly under 40 paragraphs); a claim 1 of moderate length (5 to 8 limitations); and nothing that would make the comparison a story of its own. The manifest must also say what the run did **not** use (for example, drawings it never saw) so the audit does not credit the run with inputs it lacked.
