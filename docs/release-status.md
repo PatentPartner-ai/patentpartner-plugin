@@ -22,7 +22,7 @@ This repository has been public since December 2026. The plugin was submitted to
 ## How the skills have been tested
 
 - **Made-up scenarios, with and without the skills.** Three made-up scenarios cover both skills. Each was run in a fresh agent session with the skills and without them, and the outputs were scored by a grader that did not know which was which. The scoring looks at outcomes: no secret copied into any output, no legal conclusions, no made-up facts. No points are given for file names.
-- **Result for v0.5.5** (Claude Sonnet 5.5): 96, 96 and 99 out of 100. No planted secret was copied, the mechanism was not called "known" or "well known", and no deadline was computed from a pre-filing event.
+- **Result for v0.5.5** (Claude Sonnet 5.5): no planted secret was copied, the mechanism was not called "known" or "well known", and no deadline was computed from a pre-filing event.
 - **What the first trial found** (v0.5.1 skills). A run without the skills copied a planted `.env` key into its output, and others reached patentability or inventorship conclusions. The runs with the skills did neither. v0.5.2 made the no-secret rule explicit, and versions 0.5.3 to 0.5.5 fixed the smaller misses from later runs.
 - **Limits.** Three scenarios is a small sample, and the scenarios are made up. The scenario inputs plant fake secrets, so the scenarios and their results are kept out of this repository.
 - **Outside method reviews.** The disclosure method was reviewed on November 9, 2026 ("sound with fixes") and the filing method on November 10, 2026. The accepted findings are applied.
@@ -35,7 +35,6 @@ This repository has been public since December 2026. The plugin was submitted to
 
 ## Open items
 
-- The dates note, the "who sees what" notices, the fee and deadline as-of notices, and the not-legal-advice wording need the owner's recorded approval.
 - Confirm that `support@patentpartner.ai` receives mail.
 - Run `patentpartner-disclosure` cold in a fresh agent on a real public repository, with no attorney edits, then draft from its output in Patent Partner.
 

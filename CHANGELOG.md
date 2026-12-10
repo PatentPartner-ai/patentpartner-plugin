@@ -2,27 +2,27 @@
 
 ## 0.5.5 — 2026-12-09
 
-Fixes for the small misses in the Claude test of v0.5.4 (SKIL-496):
+Fixes for the small misses in the Claude test of v0.5.4:
 - `patentpartner-disclosure`: `CANDIDATES.md` and `EVIDENCE-MAP.md` go in a separate internal folder, so they cannot be uploaded with the disclosure by mistake.
 - `patentpartner-disclosure`: no "known", "standard" or "well known" judgments about the mechanism, no dates computed from events, and outside services are described by inputs, outputs and checks, with their internals said to be unavailable.
 - `patentpartner-provisional-filing`: no dates computed from pre-filing events. The higher-education micro basis is stated as limited to U.S. institutions (`20 U.S.C. § 1001(a)`), and a foreign-university employer is recorded and flagged for a practitioner, without deciding entity status.
 
 ## 0.5.4 — 2026-12-09
 
-Fixes for the two misses in the SKIL-496 rerun, in `patentpartner-disclosure`:
+Fixes for the two misses in the trial rerun, in `patentpartner-disclosure`:
 - The handover repeats that leaving out a withheld detail can limit what a later application can support.
 - A release is recorded as public only when evidence shows it was published; otherwise "publication unconfirmed".
 
 ## 0.5.3 — 2026-12-09
 
-Split the long skill files (SKIL-496, change 2). Each `SKILL.md` is now the step outline; the detail moved, word for word, into `references/`:
+Split the long skill files. Each `SKILL.md` is now the step outline; the detail moved, word for word, into `references/`:
 - `patentpartner-disclosure`: `DATES-CHECKLIST.md` (events, ownership facts and the note for the top of `DATES.md`) and `DISCLOSURE-TEMPLATE.md` (the thirteen sections, status tags and how to leave things out).
 - `patentpartner-provisional-filing`: `ACCOUNT-SETUP.md`, `ENTITY-STATUS.md`, `FORMS-AND-TECHNICAL-PACKAGE.md`, `FORMS-WORKSHEET.md`, `FEES-AND-PRE-UPLOAD.md`, `POST-FILING-CALENDAR.md` and `SOURCES.md`.
 - No rule, fee, date or citation changed.
 
 ## 0.5.2 — 2026-12-08
 
-Changes from the first Tessl trial (SKIL-496):
+Changes from the first Tessl trial:
 - `patentpartner-provisional-filing`: moved `PATENT-CENTER-WALKTHROUGH.md` into `references/`, and the not-legal-advice and check-current-fees warnings are now one standard notice, given once in the response and once per written file.
 - `patentpartner-disclosure`: explicit rule that no secret value (from `.env`, credential files, keys or tokens) goes into any output file, `EVIDENCE-MAP.md` included, or the chat.
 
