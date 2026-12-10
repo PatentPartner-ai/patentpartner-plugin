@@ -23,7 +23,13 @@ This skill handles the administrative setup, public forms worksheet, and pre-upl
 
 ## Who sees what
 
-Say this to the user once, in two or three sentences, before collecting bibliographic or entity facts. It is a notice, not a gate: continue unless they say stop.
+Give the user this notice, word for word, as text they can read in the chat:
+
+> **Who sees what.** Your coding agent sends this conversation, and any local files it reads or writes, to its model provider under your own account settings; this skill adds no other destination. Patent Partner and the USPTO receive nothing from this skill: you sign in to the USPTO sites and upload your filing yourself.
+
+Give it in two places: before collecting bibliographic or entity facts, and again as the first lines of the handover in step 7, above the standard notice. Give it at the handover even if it was already given at the start. In a run that produces a single reply, the handover is the only text the user sees, so a notice given only at the start never reaches them. It is a notice, not a gate: continue unless they say stop.
+
+The points behind the notice, for when the user asks:
 
 - **The coding agent.** The agent running this skill sends the conversation and any local files it reads or writes to its model provider under the user's existing account and privacy settings. Use the existing user-authorized agent account and workspace, subject to applicable company AI rules. Do not copy private materials to another model, web service, online PDF converter, or document processor. Public-rule lookups must use generic legal/procedural queries or official URLs and must not include invention details, source excerpts, names, addresses, or financial facts. Blank-form downloads and public-rule requests transmit ordinary request metadata; they must not transmit private session content.
 - **Patent Partner.** Receives nothing from this skill. This skill calls no Patent Partner tools.
@@ -101,6 +107,7 @@ Follow [references/POST-FILING-CALENDAR.md](references/POST-FILING-CALENDAR.md) 
 
 - Identify **November 2026** as this skill's source baseline, and separately record the actual date and sources rechecked during the current execution. Never state that a rule, fee, form, or workflow was freshly verified unless its live source was retrieved and checked during this execution; otherwise label it baseline information requiring current confirmation on the linked USPTO page.
 - The standard notice (see "What this is and is not") appears once near the top of the response and once at the top of each written file.
+- The handover you are about to give opens with the "Who sees what" notice, word for word.
 - The `37 C.F.R. § 1.31` practitioner requirement is stated clearly whenever a juristic entity (LLC/corporation) is the applicant or any applicant is foreign-domiciled, along with the `MPEP § 605.01` distinction between applicant and owner.
 - No legal conclusions ("patentable", "novel", "infringe", "you own this", "you qualify") appear.
 - No passwords, MFA codes, ID.me links/documents, tax returns, or payment details were requested or stored.
@@ -109,7 +116,7 @@ Follow [references/POST-FILING-CALENDAR.md](references/POST-FILING-CALENDAR.md) 
 
 ## 7. Hand over
 
-Give the user, in order:
+Open with the "Who sees what" notice, word for word. Then give the user, in order:
 1. Their applicable setup path (Path A or Path B) and any representation requirement triggered under `37 C.F.R. § 1.31`.
 2. Which public USPTO forms apply (`Form PTO/AIA/14` Web ADS or `Form PTO/SB/16`, plus `Form PTO/SB/15A` or `15B` if micro entity) and the provisional filing fee at the three tiers ($325 / $130 / $65 as of November 2026).
 3. The paths of any local worksheet files written (`~/patentpartner-filings/<project>-<YYYY-MM-DD>/`) and whether storage sync status was checked.

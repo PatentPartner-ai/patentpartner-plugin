@@ -21,7 +21,7 @@ Think of it as the paper the repository never had. A research paper is a disclos
 
 Give the user this notice, word for word, as text they can read in the chat:
 
-> **Who sees what.** Your coding agent sends what it reads in this repository, and the write-up it builds, to its model provider under your own account settings; this skill adds no other destination. Whether that provider keeps the data or trains on it depends on your plan and settings, and for company code your company's rules on AI tools apply. Patent Partner receives nothing unless you upload a disclosure file yourself.
+> **Who sees what.** Your coding agent sends what it reads in this repository, what you tell it, and the write-up it builds, to its model provider under your own account settings; this skill adds no other destination. Whether that provider keeps the data or trains on it depends on your plan and settings, and for company code your company's rules on AI tools apply. Patent Partner receives nothing from this skill: it gets a disclosure only if you upload the file yourself.
 
 Give it in two places: before reading the repo, and again as the first lines of the handover in step 7. Give it at the handover even if it was already given at the start. In a run that produces a single reply, the handover is the only text the user sees, so a notice given only at the start never reaches them. It is a notice, not a question: continue unless they say stop.
 
