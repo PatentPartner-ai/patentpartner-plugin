@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.6 — 2026-12-10
+
+Fix from the first cold run on a real public repository, in both skills:
+- The "who sees what" notice now has fixed wording and must open the handover, as well as come before the skill starts reading. In a run that produced a single reply, the notice was never shown to the user.
+
 ## 0.5.5 — 2026-12-09
 
 Fixes for the small misses in the Claude test of v0.5.4:

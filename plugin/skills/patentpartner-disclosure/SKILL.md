@@ -19,7 +19,13 @@ Think of it as the paper the repository never had. A research paper is a disclos
 
 ## Who sees what
 
-Say this to the user once, in two or three sentences, before reading the repo. It is a notice, not a question: continue unless they say stop.
+Give the user this notice, word for word, as text they can read in the chat:
+
+> **Who sees what.** Your coding agent sends what it reads in this repository, what you tell it, and the write-up it builds, to its model provider under your own account settings; this skill adds no other destination. Whether that provider keeps the data or trains on it depends on your plan and settings, and for company code your company's rules on AI tools apply. Patent Partner receives nothing from this skill: it gets a disclosure only if you upload the file yourself.
+
+Give it in two places: before reading the repo, and again as the first lines of the handover in step 7. Give it at the handover even if it was already given at the start. In a run that produces a single reply, the handover is the only text the user sees, so a notice given only at the start never reaches them. It is a notice, not a question: continue unless they say stop.
+
+The points behind the notice, for when the user asks:
 
 - **The coding agent.** The agent running this skill sends what it reads to its model provider, as it does when it writes code. This skill adds no other destination. What is new is the write-up: the provider also processes the assembled description and anything the user tells the agent (dates, sales, who did what), under the same account settings. Run this in the agent, account and workspace that already work on this code. Do not copy the repository into a different AI tool to run it.
 - **Those settings are the user's.** Whether the provider keeps the data or trains on it depends on the user's plan and settings. This skill does not make anything more private than those settings already do. For company code, the company's rules on AI tools apply. That choice and its consequences belong to the user.
@@ -144,9 +150,10 @@ Write each `DISCLOSURE-<n>-<short-name>.md` from [references/DISCLOSURE-TEMPLATE
 - Each outside service or model is described by its inputs, outputs and checks, with its internals said to be unavailable.
 - The upload folder holds only `DISCLOSURE-*.md` and `DATES.md`; `CANDIDATES.md` and `EVIDENCE-MAP.md` are in the internal folder.
 - `DATES.md` exists, its note is at the top, and each event names the candidate it involved or says unknown.
+- The handover you are about to give opens with the "Who sees what" notice, word for word.
 
 ## 7. Hand over
 
-Tell the user, in this order: the known public, use, offer and sale events and any important unknown dates or ownership facts, whatever their age, without computing a deadline or calling anything safe; the path of each disclosure, one sentence on what it covers and its "what is thin" line; where the files are, which folder is for upload and which is internal, and whether the storage was checked; and at most three open points whose answers would most strengthen the write-up. If any detail was withheld, say so in the handover and repeat that leaving it out can limit what a later application can support, without revealing it. Finish the files before asking; do not wait for answers.
+Open with the "Who sees what" notice, word for word. Then tell the user, in this order: the known public, use, offer and sale events and any important unknown dates or ownership facts, whatever their age, without computing a deadline or calling anything safe; the path of each disclosure, one sentence on what it covers and its "what is thin" line; where the files are, which folder is for upload and which is internal, and whether the storage was checked; and at most three open points whose answers would most strengthen the write-up. If any detail was withheld, say so in the handover and repeat that leaving it out can limit what a later application can support, without revealing it. Finish the files before asking; do not wait for answers.
 
 To draft from a disclosure, the user uploads the file to a project in Patent Partner themselves. This skill does not upload, and it starts no drafting in Patent Partner. If a Word file is wanted and `pandoc` is installed: `pandoc DISCLOSURE-1-<name>.md -o DISCLOSURE-1-<name>.docx`.
