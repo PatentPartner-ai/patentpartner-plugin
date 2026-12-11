@@ -12,10 +12,12 @@ SCOPES = {
     "disclosure": (
         "patentpartner-disclosure",
         "source files, local Git history, design records, and dates and ownership facts",
+        "~/patentpartner-disclosures/",
     ),
     "filing": (
         "patentpartner-provisional-filing",
         "filing drafts and records, and bibliographic, inventor, applicant, and eligibility facts",
+        "~/patentpartner-filings/",
     ),
 }
 
@@ -45,11 +47,13 @@ def main():
         print("Stopped. Consent must come from a local interactive terminal.", file=sys.stderr)
         return 1
 
-    skill_name, scope = SCOPES[args.workflow]
+    skill_name, scope, output_folder = SCOPES[args.workflow]
     print(f"Proposed workspace: {str(args.target)!r}")
     print(f"Claude Code may read {scope} for this workflow.")
     print("Once started, Claude Code may also load workspace filenames and Git metadata.")
     print("The coding-agent provider may process that material and your replies under the active account settings.")
+    print("This launcher is not a sandbox: Claude's tools can still reach other files and the network.")
+    print("Managed settings and managed-plugin hooks may still apply.")
     print("This approval cannot undo anything another session or the host has already loaded.")
     print("Confirm you are authorized to share this scope and that the Claude account and workspace are approved.")
     try:
@@ -70,9 +74,13 @@ def main():
     approval_context = (
         "The user has just seen the local intake notice and typed Y in the trusted launcher, "
         "confirming their authority and the approved Claude account and workspace for this folder. "
-        f"That confirmation covers {scope}. Open with the skill's privacy notice. "
-        "Confirm separately before expanding the scope or reading material outside this working folder. "
-        "This does not authorize access to any material the skill excludes, or any external transfer."
+        f"That confirmation covers {scope} in this working folder, processed by the approved Claude "
+        "service under the active account settings. Open with the skill's privacy notice. "
+        f"You may read the bundled skill folder at {skill.parent}; it holds instructions, not matter material. "
+        "Ask the user separately before reading any other material outside this working folder, and before "
+        f"writing outside it, including to the skill's default output folder {output_folder}. "
+        "The confirmation does not cover access to material the skill excludes, or any other transfer: "
+        "do not send matter material to another service, connector, website or tool destination."
     )
     try:
         enter_target(args.target)

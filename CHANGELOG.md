@@ -3,10 +3,11 @@
 ## 0.7.0 — 2026-12-11
 
 New local consent launcher, `plugin/scripts/launch_private_claude.py` (Python 3, POSIX):
-- Shows the proposed workspace and scope for the `disclosure` or `filing` workflow and starts Claude Code only after the user types `Y` in an interactive terminal. Any other answer, EOF or non-interactive input stops it before the target folder is opened.
+- Shows the proposed workspace and scope for the `disclosure` or `filing` workflow and starts Claude Code only after the user types `Y` in an interactive terminal. Any other answer, EOF or non-interactive input stops it before the launcher opens the target folder or looks up Claude.
 - Refuses relative paths, parent traversal, missing folders and symlinked path components.
-- Starts a fresh session with `--safe-mode` and an empty MCP configuration, scoped to the target folder plus the bundled skill folder. It changes no user or account settings.
-- `docs/setup.md` gains a "Confidential intake" section.
+- Starts Claude in the selected working directory, with safe mode and an explicitly empty MCP server configuration, and adds access to the bundled workflow instructions. This is not a filesystem sandbox and does not prevent network transmission. Managed settings and managed-plugin hooks may still apply. The launcher runs the first `claude` found on `PATH`. It changes no user or account settings.
+- The session is told to ask before reading other material outside the working folder or writing outside it, including to the skill's default output folder. These are instructions to Claude, not enforced limits.
+- `docs/setup.md` gains a "Confidential intake" section. `tests/test_launcher.py` holds the stand-in tests (no real Claude run).
 
 ## 0.6.0 — 2026-12-10
 
