@@ -13,7 +13,7 @@ This repository has been public since December 2026. The plugin was submitted to
 
 ## Repository validation (v0.7.0)
 
-- Claude Code 2.1.337 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
+- Claude Code 2.1.341 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
 - Plugin name and version (`patentpartner`, `0.7.0`) agree across the marketplace, Claude Code and Cursor manifests.
 - Three skills are present, in `plugin/`. v0.5.0 removed the setup, workspace and run skills. v0.5.1 moved the plugin into `plugin/` and removed the routing rule and the root Agent Plugins manifest.
 - All JSON and skill frontmatter parse. Local documentation links resolve inside the repository.

@@ -10,17 +10,44 @@ Run: python3 -m unittest discover -s tests -v   (Python 3, POSIX)
 
 import os
 import pty
+import select
 import shutil
+import signal
 import stat
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
 LAUNCHER = Path(__file__).resolve().parents[1] / "plugin" / "scripts" / "launch_private_claude.py"
 PROMPT = b"press Enter to stop"
-SYSTEM_PATH = "/usr/bin:/bin"
+TIMEOUT = 20  # seconds per launcher run
+
+SCOPES = {
+    "disclosure": ("patentpartner-disclosure",
+                   "source files, local Git history, design records, and dates and ownership facts",
+                   "~/patentpartner-disclosures/"),
+    "filing": ("patentpartner-provisional-filing",
+               "filing drafts and records, and bibliographic, inventor, applicant, and eligibility facts",
+               "~/patentpartner-filings/"),
+}
+
+
+def expected_approval_context(scope, skill_dir, output_folder):
+    """The full instruction text the launcher must hand to Claude."""
+    return (
+        "The user has just seen the local intake notice and typed Y in the trusted launcher, "
+        "confirming their authority and the approved Claude account and workspace for this folder. "
+        f"That confirmation covers {scope} in this working folder, processed by the approved Claude "
+        "service under the active account settings. Open with the skill's privacy notice. "
+        f"You may read the bundled skill folder at {skill_dir}; it holds instructions, not matter material. "
+        "Ask the user separately before reading any other material outside this working folder, and before "
+        f"writing outside it, including to the skill's default output folder {output_folder}. "
+        "The confirmation does not cover access to material the skill excludes, or any other transfer: "
+        "do not send matter material to another service, connector, website or tool destination."
+    )
 
 
 def make_exe(path, body):
@@ -35,6 +62,10 @@ class LauncherTest(unittest.TestCase):
         self.target = self.tmp / "target"
         self.target.mkdir()
         self.log = self.tmp / "calls.log"
+        # PATH never includes a system folder, so a real claude can never be found.
+        # The stand-ins below use only /bin/sh builtins.
+        self.empty = self.tmp / "empty-path"
+        self.empty.mkdir()
         self.bin = self.tmp / "bin"
         self.bin.mkdir()
         # Fake claude: records cwd and every argument, one per line, then exits 0.
@@ -45,7 +76,7 @@ class LauncherTest(unittest.TestCase):
 
     # --- helpers -----------------------------------------------------------
     def env(self, path=None):
-        return {"PATH": path or f"{self.bin}:{SYSTEM_PATH}", "HOME": str(self.tmp), "LANG": "C.UTF-8"}
+        return {"PATH": path or str(self.bin), "HOME": str(self.tmp), "LANG": "C.UTF-8"}
 
     def run_tty(self, answer, *args, launcher=LAUNCHER, path=None):
         """Run the launcher on a pseudo-terminal and type `answer` at the prompt.
@@ -57,7 +88,15 @@ class LauncherTest(unittest.TestCase):
         if pid == 0:
             os.execve(sys.executable, [sys.executable, "-I", str(launcher), *args], self.env(path))
         out, sent = b"", False
+        deadline = time.monotonic() + TIMEOUT
         while True:
+            remaining = deadline - time.monotonic()
+            ready = select.select([fd], [], [], max(remaining, 0))[0] if remaining > 0 else []
+            if not ready:
+                os.kill(pid, signal.SIGKILL)
+                os.waitpid(pid, 0)
+                os.close(fd)
+                self.fail(f"launcher did not finish within {TIMEOUT}s; output so far: {out[-500:]!r}")
             try:
                 chunk = os.read(fd, 4096)
             except OSError:
@@ -87,14 +126,14 @@ class LauncherTest(unittest.TestCase):
                      ["other", str(self.target)]):
             with self.subTest(args=args):
                 proc = subprocess.run([sys.executable, "-I", str(LAUNCHER), *args],
-                                      env=self.env(), capture_output=True, text=True)
+                                      env=self.env(), capture_output=True, text=True, timeout=TIMEOUT)
                 self.assertEqual(proc.returncode, 2)
                 self.assertNotIn("Proposed workspace", proc.stdout)
         self.assert_not_called()
 
     def test_piped_stdin_stops(self):
         proc = subprocess.run([sys.executable, "-I", str(LAUNCHER), "disclosure", str(self.target)],
-                              input="Y\n", env=self.env(), capture_output=True, text=True)
+                              input="Y\n", env=self.env(), capture_output=True, text=True, timeout=TIMEOUT)
         self.assertEqual(proc.returncode, 1)
         self.assertIn("interactive terminal", proc.stderr)
         self.assert_not_called()
@@ -104,7 +143,7 @@ class LauncherTest(unittest.TestCase):
         try:
             proc = subprocess.run([sys.executable, "-I", str(LAUNCHER), "disclosure", str(self.target)],
                                   stdin=slave, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                  env=self.env(), timeout=20)
+                                  env=self.env(), timeout=TIMEOUT)
         finally:
             os.close(slave)
             os.close(master)
@@ -142,7 +181,7 @@ class LauncherTest(unittest.TestCase):
         self.assert_not_called()
 
     def test_no_claude_on_path_fails_closed(self):
-        code, out, _ = self.run_tty("Y", "disclosure", str(self.target), path=SYSTEM_PATH)
+        code, out, _ = self.run_tty("Y", "disclosure", str(self.target), path=str(self.empty))
         self.assertEqual(code, 1)
         self.assertIn("Claude Code and the bundled skill must both be available", out)
 
@@ -150,7 +189,7 @@ class LauncherTest(unittest.TestCase):
         broken = self.tmp / "broken"
         broken.mkdir()
         make_exe(broken / "claude", "not a valid executable\n")
-        code, out, _ = self.run_tty("Y", "disclosure", str(self.target), path=f"{broken}:{SYSTEM_PATH}")
+        code, out, _ = self.run_tty("Y", "disclosure", str(self.target), path=str(broken))
         self.assertEqual(code, 1)
         self.assertIn("without symlinks and an installed Claude CLI", out)
 
@@ -167,15 +206,13 @@ class LauncherTest(unittest.TestCase):
         failing = self.tmp / "failing"
         failing.mkdir()
         make_exe(failing / "claude", "#!/bin/sh\nexit 7\n")
-        code, _, _ = self.run_tty("Y", "disclosure", str(self.target), path=f"{failing}:{SYSTEM_PATH}")
+        code, _, _ = self.run_tty("Y", "disclosure", str(self.target), path=str(failing))
         self.assertEqual(code, 7)
 
     # --- after consent, the handover ---------------------------------------------
     def test_exact_handover(self):
         skills = LAUNCHER.parents[1] / "skills"
-        for workflow, skill, output in (
-                ("disclosure", "patentpartner-disclosure", "~/patentpartner-disclosures/"),
-                ("filing", "patentpartner-provisional-filing", "~/patentpartner-filings/")):
+        for workflow, (skill, scope, output) in SCOPES.items():
             with self.subTest(workflow=workflow):
                 self.log.unlink(missing_ok=True)
                 code, _, _ = self.run_tty("Y", workflow, str(self.target))
@@ -186,8 +223,7 @@ class LauncherTest(unittest.TestCase):
                 self.assertEqual(args[:6], ["--safe-mode", "--strict-mcp-config", "--mcp-config",
                                             '{"mcpServers":{}}', "--add-dir", str(skills / skill)])
                 self.assertEqual(args[6], "--append-system-prompt")
-                self.assertIn(output, args[7])
-                self.assertIn(str(skills / skill), args[7])
+                self.assertEqual(args[7], expected_approval_context(scope, skills / skill, output))
                 self.assertEqual(args[8], "--")
                 self.assertEqual(args[9], f"Follow the bundled {skill} skill at {skills / skill / 'SKILL.md'} "
                                           "and start the approved workflow.")
