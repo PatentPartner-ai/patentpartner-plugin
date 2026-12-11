@@ -35,6 +35,19 @@ def enter_target(target):
         os.close(directory)
 
 
+def read_notice(skill):
+    """The skill's "Who sees what" notice, so Claude can show it before any tool call."""
+    lines = skill.read_text(encoding="utf-8").splitlines()
+    if "## Who sees what" not in lines:
+        return None
+    for line in lines[lines.index("## Who sees what") + 1:]:
+        if line.startswith("## "):
+            break
+        if line.startswith("> "):
+            return line[2:]
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workflow", choices=SCOPES)
@@ -69,13 +82,20 @@ def main():
     if executable is None or not skill.is_file():
         print("Stopped. Claude Code and the bundled skill must both be available.", file=sys.stderr)
         return 1
+    notice = read_notice(skill)
+    if notice is None:
+        print("Stopped. The bundled skill's privacy notice could not be read.", file=sys.stderr)
+        return 1
 
     executable = os.path.abspath(executable)
     approval_context = (
         "The user has just seen the local intake notice and typed Y in the trusted launcher, "
         "confirming their authority and the approved Claude account and workspace for this folder. "
         f"That confirmation covers {scope} in this working folder, processed by the approved Claude "
-        "service under the active account settings. Open with the skill's privacy notice. "
+        "service under the active account settings. Your first user-visible message, before any tool call "
+        "(including reading the skill or the repository), must be this notice, word for word: "
+        f"{notice} "
+        "Do not say it was already shown; the user has not seen it in this chat. "
         f"You may read the bundled skill folder at {skill.parent}; it holds instructions, not matter material. "
         "Ask the user separately before reading any other material outside this working folder, and before "
         f"writing outside it, including to the skill's default output folder {output_folder}. "

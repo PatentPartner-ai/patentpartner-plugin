@@ -35,13 +35,22 @@ SCOPES = {
 }
 
 
+def skill_notice(skill_dir):
+    """The notice line under "## Who sees what" in the bundled skill."""
+    lines = (skill_dir / "SKILL.md").read_text(encoding="utf-8").splitlines()
+    return next(l[2:] for l in lines[lines.index("## Who sees what"):] if l.startswith("> "))
+
+
 def expected_approval_context(scope, skill_dir, output_folder):
     """The full instruction text the launcher must hand to Claude."""
     return (
         "The user has just seen the local intake notice and typed Y in the trusted launcher, "
         "confirming their authority and the approved Claude account and workspace for this folder. "
         f"That confirmation covers {scope} in this working folder, processed by the approved Claude "
-        "service under the active account settings. Open with the skill's privacy notice. "
+        "service under the active account settings. Your first user-visible message, before any tool call "
+        "(including reading the skill or the repository), must be this notice, word for word: "
+        f"{skill_notice(skill_dir)} "
+        "Do not say it was already shown; the user has not seen it in this chat. "
         f"You may read the bundled skill folder at {skill_dir}; it holds instructions, not matter material. "
         "Ask the user separately before reading any other material outside this working folder, and before "
         f"writing outside it, including to the skill's default output folder {output_folder}. "
@@ -200,6 +209,16 @@ class LauncherTest(unittest.TestCase):
         code, out, _ = self.run_tty("Y", "disclosure", str(self.target), launcher=copy)
         self.assertEqual(code, 1)
         self.assertIn("bundled skill must both be available", out)
+        self.assert_not_called()
+
+    def test_missing_notice_fails_closed(self):
+        copy = self.tmp / "plugin-copy"
+        shutil.copytree(LAUNCHER.parents[1], copy)
+        skill = copy / "skills" / "patentpartner-disclosure" / "SKILL.md"
+        skill.write_text(skill.read_text().replace("## Who sees what", "## Other"))
+        code, out, _ = self.run_tty("Y", "disclosure", str(self.target), launcher=copy / "scripts" / LAUNCHER.name)
+        self.assertEqual(code, 1)
+        self.assertIn("privacy notice could not be read", out)
         self.assert_not_called()
 
     def test_claude_exit_status_passes_through(self):
