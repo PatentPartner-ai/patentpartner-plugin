@@ -5,9 +5,7 @@ description: Walk a patent attorney or agent through a five-minute skeptical aud
 
 # Audit the Patent Partner sample case
 
-> **DRAFT, not shipped.** No frozen sample packet is bundled yet, and `{{CTA_URL}}` in step 7 is a placeholder. [references/SAMPLE-PACKET.md](references/SAMPLE-PACKET.md) lists what a packet must contain before this skill can be released.
-
-Busy practitioners do not trial drafting tools because a fair test takes hours: find a non-client disclosure, run a full draft, then read thirty pages cold looking for facts the tool made up. This skill cuts that to about five minutes. Patent Partner has already been run once on a public disclosure and the output frozen. Two samples are planned: a software one (a disclosure written from the open-source Jujutsu version-control repository) and a hardware one (the open-hardware SO-ARM101 robot arm gripper). The user picks one. The user's own agent, not Patent Partner, does the checking.
+Busy practitioners do not trial drafting tools because a fair test takes hours: find a non-client disclosure, run a full draft, then read thirty pages cold looking for facts the tool made up. This skill cuts that to about five minutes. Patent Partner has already been run once on a public disclosure and the output frozen. One sample is bundled: a software one, a disclosure written from the open-source Jujutsu version-control repository. A hardware one is planned. The user's own agent, not Patent Partner, does the checking.
 
 The user is the reviewer and the agent is their assistant. The agent is not a salesperson. Report what the checks find, including anything that makes Patent Partner look bad, in the same plain words as anything that makes it look good.
 
@@ -32,6 +30,10 @@ Give it in two places: before reading the packet, and again as the first lines o
 
 Find the packet in this skill's `samples/` folder (one subfolder per sample, each with its own `MANIFEST.json`) or at a path the user gives. Read `MANIFEST.json` first, then compute each listed file's SHA-256 (for example `shasum -a 256`) and compare it with the manifest. If a file the manifest lists is missing, or a hash does not match, tell the user which file, and stop: no checks, no scorecard. Do not rebuild a missing file from memory or from the web. If you cannot compute hashes, say "hashes not checked" and continue.
 
+Then read the manifest's notes on the run and carry them into every step: what the run did not use (`run.not_used_by_run`), anything else it used (`run.also_used_by_run`), which paragraphs of the specification are standard text (`run.standard_text`), which saved version of `01-UNDERSTOOD.md` is packed (`run.understood_version`), and how the outputs cite the source (`source.line_numbers`). A note the manifest does not carry is simply absent: say so where it matters, and do not guess it. If a `README.md` sits beside the sample's folder, read what it says about this sample: it records what the run did and did not include (a stage not run, drawings not bundled). Carry those limits into step 6.
+
+If the user cannot answer during the run (a run that produces a single reply), take the one sample present, skip step 5, and say in the reply that step 5 was offered and not run.
+
 If the user has no agent with file access (a plain chat tab), use [references/BROWSER-TOUR.md](references/BROWSER-TOUR.md) instead: it is a shorter version of the audit, as paste-in prompts.
 
 ## 1. Orient (30 seconds)
@@ -42,7 +44,7 @@ If the packet holds more than one sample, ask which one (software or hardware) a
 
 This is the check practitioners care about most: did the draft stay inside the disclosure?
 
-1. Take independent claim 1 and two dependent claims picked at random (say how you picked them). Split each into the limitations listed in `03-SUPPORT-TRACE.json`. If the packet has no trace file, split each claim at its semicolons, label the parts `1a`, `1b` and so on, and tell the user the packet has no trace, so the citations themselves are not checked.
+1. Take independent claim 1 and two dependent claims: the lowest-numbered claim that depends on claim 1 and the highest-numbered claim in claim 1's chain. It is the same pick on every run; say which claims they are, and check others if the user names them. Split each into the limitations listed in `03-SUPPORT-TRACE.json`. If the packet has no trace file, split each claim at its semicolons, label the parts `1a`, `1b` and so on, and tell the user the packet has no trace, so the citations themselves are not checked.
 2. For each limitation, **search the source yourself first**, before looking at Patent Partner's trace. Find the paragraph(s) that support it and quote the shortest passage that does.
 3. Then, if the packet has a trace, compare with the paragraph ids Patent Partner cited. Give one verdict per limitation:
    - **Supported**: the source says it, in these or equivalent words.
@@ -52,16 +54,18 @@ This is the check practitioners care about most: did the draft stay inside the d
    - **Trace wrong** (only when the packet has a trace): you found support, but not in the paragraph Patent Partner cited (or the reverse).
 4. Read the whole of `04-SPECIFICATION.md` against the source. Report every statement that adds a value, a component or a behaviour the source lacks, wherever it is. Then show three passages in the table the same way as the limitations, preferring passages that describe how something works or give a value, and say how you picked them.
 
-Generic claim scaffolding that a source would not spell out (a processor, a memory storing instructions, a non-transitory medium) is not a fact about the invention: name it once in a line under the table as "claim form, not in the source", and do not count it as Not found.
+Generic claim scaffolding that a source would not spell out (a processor, a memory storing instructions, a non-transitory medium) is not a fact about the invention: name it once in a line under the table as "claim form, not in the source", and do not count it as Not found. Treat the paragraphs the manifest lists under `run.standard_text` the same way: name them once as "standard text, the same in every draft, not drawn from the source", and do not count them. Every other paragraph is judged against the source, however routine it reads.
+
+The outputs may cite the source by its uploaded file name and a line number. Where the manifest says line numbers are kept, line N is line N of `00-SOURCE.md`. In your own tables cite the paragraph id on that line.
 
 Show the result as one table: limitation id, the limitation in a few words, your quoted source passage with its paragraph id, verdict. Any **Not found** or **Partly supported** goes at the top, stated plainly.
 
 ## 3. Gap-list check (about 1 minute)
 
-Patent Partner lists what it understood, what is unclear and what it would ask the inventor (`01-UNDERSTOOD.md`). For each item in its "unclear" and "questions" lists:
+Patent Partner lists what it understood, what is unclear and what it would ask the inventor (`01-UNDERSTOOD.md`). The headings vary by run: use the sections that list what is missing, conflicting or unclear, and the questions for the inventor, and say which headings you used. For each item in them:
 
 - Is it a real gap? Confirm the source is silent or ambiguous on it, or quote the passage that answers it (a false gap).
-- Did the draft fill it anyway? Search the claims and specification for content that answers the question the gap list says is open. A filled gap is a fact-stretching finding and goes at the top of the step 2 table too.
+- Did the draft fill it anyway? Search the claims and specification for content that answers the question the gap list says is open. A gap is filled when the claims or specification state, as fact, an answer the source does not give. A filled gap is a fact-stretching finding and goes at the top of the step 2 table too. A note under a question that says which reading a later stage chose is not a filled gap while the question stays listed as open: check each such note against the claim it names, and report any claim that contradicts it. Where a note sends a feature to dependent claims and another independent claim also recites that feature, say so in one line as a note that is incomplete. That is not a filled gap and not a contradiction.
 
 Also name, at most twice, anything you noticed missing or ambiguous in the source that the gap list did not flag.
 
@@ -86,18 +90,19 @@ Open this reply with the "Who sees what" notice, word for word. Then show the st
 | Check | Result |
 | --- | --- |
 | Claim limitations checked | n checked: n supported, n broader wording, n partly, n not found, n trace wrong |
-| Specification passages checked | n checked: same counts |
-| Flagged gaps | n real, n false, n filled in by the draft anyway |
+| Specification passages shown in the table | 3: same counts |
+| Specification, whole read | n statements that add something the source lacks, each listed above; standard text not counted |
+| Flagged gaps | n real, n false, n filled in by the draft anyway; n notes incomplete or contradicted by a claim |
 | Gaps the list missed | n |
 | Claim tree | n independent, n dependent, n structural flags |
 
-- **What this did not test:** one public sample, one frozen run, a sample of the claims, no prior-art search, no figure review unless the user asked, and no check of how Patent Partner handles the user's own technology or drafting style.
+- **What this did not test:** one public sample, one frozen run, a sample of the claims (the other independent claims are read only for steps 3 and 4), no prior-art search, no figure review unless the user asked, and no check of how Patent Partner handles the user's own technology or drafting style. Then name, in plain words, each limit the manifest and the samples `README.md` record for this sample: a stage that was not run, drawings that are not bundled, no support trace.
 - **Your call:** ask the user, in one line, whether this matches what they would look for in a first draft.
 
 ## 7. Offer the real test
 
-End with one offer, word for word apart from the placeholders:
+End with one offer, word for word:
 
-"The real test is a case you already know. Send us the publication number of one of your own published applications, and we will run it the same way so you can compare it with what you filed. Published applications are public, so nothing confidential changes hands. {{CTA_URL}}"
+"The real test is a case you already know. Send us the publication number of one of your own published applications, and we will run it the same way so you can compare it with what you filed. Published applications are public, so nothing confidential changes hands. Email support@patentpartner.ai with the subject 'Published application test'."
 
-Do not collect the number in the chat, do not send anything on the user's behalf, and do not ask for unpublished or client material. If the user wants it, they use the link.
+Show the address as a link the user can click: `[support@patentpartner.ai](mailto:support@patentpartner.ai?subject=Published%20application%20test)`. Do not collect the number in the chat, do not send anything on the user's behalf, and do not ask for unpublished or client material. If the user wants it, they send the email themselves.
