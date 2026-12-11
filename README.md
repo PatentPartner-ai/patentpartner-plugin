@@ -75,7 +75,7 @@ The local skills run under your own coding agent's account and settings. Patent 
 
 ## Plugin structure
 
-Markdown and JSON only. No scripts, no dependencies, no build.
+Markdown and JSON, plus one optional Python 3 consent launcher for confidential local Claude Code sessions. The launcher starts Claude Code with safe mode and an empty MCP configuration after you type `Y`; it is not a sandbox and sends nothing itself (see [setup](docs/setup.md#confidential-intake)). No third-party Python packages and no build; the optional launcher requires Python 3 and Claude Code on a POSIX host.
 
 ```text
 patentpartner-plugin/
@@ -84,10 +84,12 @@ patentpartner-plugin/
 │   ├── .claude-plugin/plugin.json    # Claude Code manifest
 │   ├── .cursor-plugin/plugin.json    # Cursor manifest
 │   ├── skills/                       # 3 skills (table above)
+│   ├── scripts/launch_private_claude.py  # Consent-gated local launcher
 │   ├── .claude-plugin/icon.png       # Listing icon
 │   └── LICENSE
 ├── docs/                             # Setup, provenance, release status
 ├── .github/workflows/                # Closes outside pull requests, points to Issues
+├── tests/test_launcher.py            # Stand-in tests for the launcher (no real Claude)
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md

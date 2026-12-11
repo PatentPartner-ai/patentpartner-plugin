@@ -1,8 +1,8 @@
 # Release status
 
-Version: **0.6.0 — three local skills and one bundled sample case, no connector**. Last checked December 10, 2026.
+Version: **0.7.0 — three local skills, one bundled sample case and an optional local consent launcher, no connector**. Last checked December 11, 2026.
 
-This repository has been public since December 2026. The plugin was submitted to the Claude plugin directory as a skills-only bundle at v0.5.1 on December 8, 2026, and that listing is awaiting review. Versions 0.5.2 to 0.5.6 changed skill text only. Version 0.6.0 adds a third skill, `patentpartner-eval-walkthrough`, and the sample case it audits; see the [changelog](../CHANGELOG.md).
+This repository has been public since December 2026. The plugin was submitted to the Claude plugin directory as a skills-only bundle at v0.5.1 on December 8, 2026, and that listing is awaiting review. Versions 0.5.2 to 0.5.6 changed skill text only. Version 0.6.0 adds a third skill, `patentpartner-eval-walkthrough`, and the sample case it audits. Version 0.7.0 adds a Python consent launcher, `plugin/scripts/launch_private_claude.py`, so the bundle is no longer skills-only; see the [changelog](../CHANGELOG.md).
 
 ## Connector status (December 10, 2026)
 
@@ -11,14 +11,15 @@ This repository has been public since December 2026. The plugin was submitted to
 - The connector address and sign-in steps will be added to the manifests and the [setup guide](setup.md) when the connector opens to users.
 - The earlier PatentAgents endpoint (`www.patentagents.ai/mcp`) is no longer in use. v0.1.0 to v0.3.0 were checked against that earlier service; see [provenance](provenance.md).
 
-## Repository validation (v0.6.0)
+## Repository validation (v0.7.0)
 
-- Claude Code 2.1.337 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
-- Plugin name and version (`patentpartner`, `0.6.0`) agree across the marketplace, Claude Code and Cursor manifests.
+- Claude Code 2.1.341 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
+- Plugin name and version (`patentpartner`, `0.7.0`) agree across the marketplace, Claude Code and Cursor manifests.
 - Three skills are present, in `plugin/`. v0.5.0 removed the setup, workspace and run skills. v0.5.1 moved the plugin into `plugin/` and removed the routing rule and the root Agent Plugins manifest.
 - All JSON and skill frontmatter parse. Local documentation links resolve inside the repository.
 - The bundled sample case (`plugin/skills/patentpartner-eval-walkthrough/samples/jujutsu-rebase-conflict-terms/`) is frozen. Its `MANIFEST.json` lists the SHA-256 of its seven other files, and all seven match in this repository.
-- The repository holds Markdown and JSON content, two license files, one icon, one workflow file and `.gitignore`. It holds no application source, credentials, account IDs, personal filesystem paths, dependency trees or browser captures.
+- The repository holds Markdown and JSON content, two license files, one icon, the GitHub workflow files and their check script, `.gitignore`, one Python consent launcher in `plugin/scripts/` and its stand-in tests in `tests/`. It holds no credentials, account IDs, personal filesystem paths, dependency trees or browser captures.
+- **Directory compliance for v0.7.0 is pending.** The [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) scans what hooks and MCP servers run; the launcher is neither and is run by the user by hand. The directory re-scans each new version, and the [Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) says material changes may be re-reviewed. Whether adding the launcher is a material change, and whether it passes the safety scan and policy review, is not yet known.
 
 ## How the skills have been tested
 
