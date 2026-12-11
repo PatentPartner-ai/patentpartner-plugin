@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-10
+
+New skill, with one bundled sample:
+- `patentpartner-eval-walkthrough`: the user's own agent audits a frozen, unedited Patent Partner sample case built from public material. It checks claim limitations and the specification against the source, checks that the flagged gaps are real and were not filled in, checks the claim tree, and gives a scorecard. It reads only the sample, writes nothing and sends nothing to Patent Partner.
+- Bundled sample `jujutsu-rebase-conflict-terms`: one real Patent Partner run on December 10, 2026 (disclosure, claims, figures and specification) on a disclosure a person prepared from the public Jujutsu repository (Apache-2.0, v0.48.0). The Review stage and Expert Evaluation were not run, the drawing sheets are not bundled, and no support trace was exported. See `plugin/skills/patentpartner-eval-walkthrough/samples/README.md`.
+- The audit ends with one offer: email `support@patentpartner.ai` with the publication number of one of your own published applications.
+
 ## 0.5.6 — 2026-12-10
 
 Fix from the first cold run on a real public repository, in both skills:

@@ -1,6 +1,6 @@
 # Setup
 
-This plugin is instructions only: two Markdown skills and host manifests, in the `plugin/` folder. There is no SDK, service or build. The two local workflows run entirely inside your coding agent; nothing is sent to Patent Partner.
+This plugin is instructions only: three Markdown skills, one bundled sample case and host manifests, in the `plugin/` folder. There is no SDK, service or build. The skills run entirely inside your coding agent; nothing is sent to Patent Partner.
 
 ## Claude Code
 

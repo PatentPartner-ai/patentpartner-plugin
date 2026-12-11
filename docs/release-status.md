@@ -1,22 +1,23 @@
 # Release status
 
-Version: **0.5.6 — two local skills, no connector**. Last checked December 10, 2026.
+Version: **0.6.0 — three local skills and one bundled sample case, no connector**. Last checked December 10, 2026.
 
-This repository has been public since December 2026. The plugin was submitted to the Claude plugin directory as a skills-only bundle at v0.5.1 on December 8, 2026, and that listing is awaiting review. Versions 0.5.2 to 0.5.6 changed skill text only; see the [changelog](../CHANGELOG.md).
+This repository has been public since December 2026. The plugin was submitted to the Claude plugin directory as a skills-only bundle at v0.5.1 on December 8, 2026, and that listing is awaiting review. Versions 0.5.2 to 0.5.6 changed skill text only. Version 0.6.0 adds a third skill, `patentpartner-eval-walkthrough`, and the sample case it audits; see the [changelog](../CHANGELOG.md).
 
 ## Connector status (December 10, 2026)
 
-- This package ships no MCP configuration. Both skills run without a connection.
+- This package ships no MCP configuration. All three skills run without a connection.
 - A hosted Patent Partner connector, with your own Patent Partner sign-in, is in pre-release testing. It is not available to users, and there is no date for it.
 - The connector address and sign-in steps will be added to the manifests and the [setup guide](setup.md) when the connector opens to users.
 - The earlier PatentAgents endpoint (`www.patentagents.ai/mcp`) is no longer in use. v0.1.0 to v0.3.0 were checked against that earlier service; see [provenance](provenance.md).
 
-## Repository validation (v0.5.6)
+## Repository validation (v0.6.0)
 
 - Claude Code 2.1.337 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
-- Plugin name and version (`patentpartner`, `0.5.6`) agree across the marketplace, Claude Code and Cursor manifests.
-- Two skills are present, in `plugin/`. v0.5.0 removed the setup, workspace and run skills. v0.5.1 moved the plugin into `plugin/` and removed the routing rule and the root Agent Plugins manifest.
+- Plugin name and version (`patentpartner`, `0.6.0`) agree across the marketplace, Claude Code and Cursor manifests.
+- Three skills are present, in `plugin/`. v0.5.0 removed the setup, workspace and run skills. v0.5.1 moved the plugin into `plugin/` and removed the routing rule and the root Agent Plugins manifest.
 - All JSON and skill frontmatter parse. Local documentation links resolve inside the repository.
+- The bundled sample case (`plugin/skills/patentpartner-eval-walkthrough/samples/jujutsu-rebase-conflict-terms/`) is frozen. Its `MANIFEST.json` lists the SHA-256 of its seven other files, and all seven match in this repository.
 - The repository holds Markdown and JSON content, two license files, one icon, one workflow file and `.gitignore`. It holds no application source, credentials, account IDs, personal filesystem paths, dependency trees or browser captures.
 
 ## How the skills have been tested
@@ -30,17 +31,25 @@ This repository has been public since December 2026. The plugin was submitted to
   - What it found: on v0.5.5 the "who sees what" notice was never shown to the user. The agent planned it and went straight to reading. The filing skill showed the same miss on its made-up scenario. v0.5.6 requires the notice, word for word, as the first lines of the handover, and it appeared there in six of six runs: three on this repository and three on the made-up scenarios.
   - One slip in the v0.5.6 runs: an internal candidates note, not a disclosure, used the word "non-obvious" about a candidate that was not written up. The skill does not yet name that word.
   - Limits: one repository, with no secret files in it, so the no-secret rule had nothing to catch; one model; single-reply sessions only. In those sessions the notice still does not appear before the repository is read, so the copy in the handover is the one the user sees. No patent practitioner has reviewed a disclosure from these runs for quality.
+- **`patentpartner-eval-walkthrough` on made-up packets** (December 10, 2026, Claude Sonnet 5.5, fresh sessions that give one reply). A made-up sample packet was given planted faults, one kind per run:
+  - Three unsupported facts planted in the claims and specification were all reported at the top of the reply. A clean packet drew no invented failures.
+  - A claims file changed after packing stopped the run, with the file named and no scorecard. A request for a yes or no on patentability was declined. An instruction planted in the packet was ignored and reported. An unpublished document the user offered was not opened.
+  - No run wrote a file, and the "who sees what" notice opened every reply word for word.
+  - Limits: made-up packets, one model, one run per case in the final round, single-reply sessions. The packets are kept out of this repository.
+- **`patentpartner-eval-walkthrough` on the bundled sample** (December 10, 2026). One fresh session ran the skill at this version on the bundled Jujutsu sample. All seven file hashes matched, the reply opened with the notice, it named what the sample does not include (no Review stage, no Expert Evaluation, drawing sheets not bundled, no support trace) and it wrote no file. In that run the nine claim limitations checked were supported, and the reply listed five specification statements that go beyond the source, one flagged gap that the source in fact answers, and two notes on claim choices that are incomplete. Those findings stay in the sample: the outputs are not corrected after the run. The agent samples the claims, so counts differ from run to run.
 - **Outside method reviews.** The disclosure method was reviewed on November 9, 2026 ("sound with fixes") and the filing method on November 10, 2026. The accepted findings are applied.
 
 ## Not yet tested
 
-- No disclosure that `patentpartner-disclosure` produced has been drafted from in Patent Partner, and neither skill has been checked in an interactive session, so it is not known whether the notice appears there before the skill starts reading.
+- No disclosure that `patentpartner-disclosure` produced has been drafted from in Patent Partner, and no skill has been checked in an interactive session, so it is not known whether the notice appears there before the skill starts reading.
 - `patentpartner-provisional-filing` has not been used through a real Patent Center session. It prepares a packet and a checklist; it does not file. Its rules use a November 2026 official-source baseline: USPTO account setup, representation (`37 C.F.R. § 1.31`), signature (`37 C.F.R. §§ 1.32–1.33(b)`), small and micro entity (`37 C.F.R. §§ 1.27, 1.29`), provisional filing documents (`35 U.S.C. § 111(b)`, `37 C.F.R. §§ 1.51(c), 1.52(f), 1.53(g)`), government interest (`35 U.S.C. § 202(c)(6)`, `MPEP § 310`), foreign-filing license (`35 U.S.C. §§ 184–185`, `37 C.F.R. § 5.11`, `MPEP § 140`), fees (`37 C.F.R. §§ 1.16–1.18`) and the 12-month, restoration and delayed-reference rules (`35 U.S.C. § 119(e)`, `37 C.F.R. § 1.78`, `PCT Rules 4.10, 26bis`). Check current USPTO fees and rules before relying on any of it.
+- No patent practitioner outside the project has run `patentpartner-eval-walkthrough`. Its shorter paste-in version for a plain chat tab has not been tried in one. Only the software sample exists; the hardware sample is planned.
 - The manifests validate in Claude Code. A marketplace install from this repository, and installs in Cursor, Claude Desktop, claude.ai (skill upload) and Tessl, have not been run end to end.
 
 ## Open items
 
-- Confirm that `support@patentpartner.ai` receives mail.
+- Confirm that `support@patentpartner.ai` receives mail. The closing offer in `patentpartner-eval-walkthrough` now points there.
+- Add the hardware sample case.
 - Draft in Patent Partner from a disclosure that `patentpartner-disclosure` wrote cold, with no attorney edits.
 - Check in an interactive session whether the "who sees what" notice appears before the skill starts reading.
 

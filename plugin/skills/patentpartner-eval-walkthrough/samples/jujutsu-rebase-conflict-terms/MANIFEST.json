@@ -1,0 +1,71 @@
+{
+  "packet_id": "jujutsu-rebase-conflict-terms",
+  "source": {
+    "kind": "public_repo",
+    "name": "Jujutsu (jj-vcs/jj)",
+    "license": "Apache-2.0",
+    "pinned_version": "v0.48.0 at 7c41378fabc3603d72c4b77fc3ab77cc0aab1412",
+    "public_url": "https://github.com/jj-vcs/jj/tree/7c41378fabc3603d72c4b77fc3ab77cc0aab1412",
+    "input_edited_by_person": true,
+    "input_sha256_as_uploaded": "sha256:0801c8e5048e85ffa7d6751fa6917483d4ab54c5b2a8841c534c6244877f45af",
+    "paragraph_ids": 50,
+    "input_file_name_as_uploaded": "DISCLOSURE-1-rebase-conflict-terms.md",
+    "line_numbers": "Line N of the upload is line N of 00-SOURCE.md. The run's outputs cite the upload by its file name and line number."
+  },
+  "run": {
+    "patent_partner_version": "Patent Partner production app build 2e8fff3fcd7a96d73a58d00b5eaff02b8c5bace1, drafter release v47",
+    "run_date": "2026-12-10",
+    "stages": [
+      "disclosure",
+      "claims",
+      "figures",
+      "specification"
+    ],
+    "edited_after_run": false,
+    "support_trace": "none",
+    "not_used_by_run": [
+      "The Jujutsu repository itself: the run read only the disclosure, where the source links are text.",
+      "07-SOURCE-PINS.md and LICENSE-NOTICES.md, which were made for this packet after the run.",
+      "The paragraph ids in 00-SOURCE.md, added after the run; the upload had none."
+    ],
+    "also_used_by_run": [
+      "Patent Partner's own quick prior-art check, run between the disclosure and claims stages. Its report is not in this packet."
+    ],
+    "understood_version": {
+      "packed": 3,
+      "saved_by_run": [
+        1,
+        2,
+        3
+      ],
+      "note": "The run saves this document again after each later stage, which adds its notes to it. The packed version is the one named here."
+    },
+    "standard_text": {
+      "04-SPECIFICATION.md": [
+        "[0012]",
+        "[0059]",
+        "[0060]",
+        "[0061]",
+        "[0062]",
+        "[0063]",
+        "[0064]"
+      ],
+      "note": "These paragraphs are Patent Partner's standard specification text, the same in every draft and matched word for word by code. They are not drawn from the source."
+    },
+    "output_versions": {
+      "01-UNDERSTOOD.md": "summary-v3.md",
+      "02-CLAIMS.md": "claims-v1.md",
+      "04-SPECIFICATION.md": "specification-v1.md",
+      "05-FIGURES/FIGURE-PLAN.md": "figures-v1.md"
+    }
+  },
+  "files": {
+    "00-SOURCE.md": "sha256:38fcde5b78afbd29505633c4c83775cfeb6fa2e5f05f60b3021a7bb2ca282410",
+    "01-UNDERSTOOD.md": "sha256:2119c36ca11f7c5321d92524eab2f589257ce8ccfd5b4cff409442debe4f6e26",
+    "02-CLAIMS.md": "sha256:0ddda5536b4b13da84ac85de3f5a633eba053eb3257063cce35d74263319ba01",
+    "04-SPECIFICATION.md": "sha256:7142cd2185877cc004012cbe572c66f469a8907a5d12462d8c048eef910019c5",
+    "05-FIGURES/FIGURE-PLAN.md": "sha256:d6472cff3c68a84c0132848fe220a8298a527b41e41f38514f03e21db0a610a7",
+    "07-SOURCE-PINS.md": "sha256:2d9465287583e67d1369b0922614839192f159a8f3ff4c6e90f2e90d37f965ed",
+    "LICENSE-NOTICES.md": "sha256:f7c9905d1e9f77bcddb881cf85f43faec8b3cdd9b434c9f3f3dd632299489ecd"
+  }
+}
