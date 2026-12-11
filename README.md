@@ -75,7 +75,7 @@ The local skills run under your own coding agent's account and settings. Patent 
 
 ## Plugin structure
 
-Markdown and JSON only. No scripts, no dependencies, no build.
+Markdown and JSON, plus one optional Python 3 consent launcher for confidential local Claude Code sessions (see [setup](docs/setup.md#confidential-intake)). No dependencies, no build.
 
 ```text
 patentpartner-plugin/
@@ -84,6 +84,7 @@ patentpartner-plugin/
 │   ├── .claude-plugin/plugin.json    # Claude Code manifest
 │   ├── .cursor-plugin/plugin.json    # Cursor manifest
 │   ├── skills/                       # 3 skills (table above)
+│   ├── scripts/launch_private_claude.py  # Consent-gated local launcher
 │   ├── .claude-plugin/icon.png       # Listing icon
 │   └── LICENSE
 ├── docs/                             # Setup, provenance, release status

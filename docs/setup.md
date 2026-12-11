@@ -1,6 +1,18 @@
 # Setup
 
-This plugin is instructions only: three Markdown skills, one bundled sample case and host manifests, in the `plugin/` folder. There is no SDK, service or build. The skills run entirely inside your coding agent; nothing is sent to Patent Partner.
+The `plugin/` folder contains three Markdown skills, one bundled sample, host manifests and a local Claude Code consent launcher. The launcher requires Python 3 on a POSIX host. There is no SDK, service or build. The skills make no requests to Patent Partner.
+
+## Confidential intake
+
+For confidential disclosure or filing in local Claude Code, run the launcher from a trusted terminal with no matter session already open. It shows the proposed scope locally and starts Claude in the selected workspace only after you type `Y`. Nothing opens the target directory before that approval. Decline, EOF and noninteractive input stop the launcher.
+
+```sh
+python3 plugin/scripts/launch_private_claude.py disclosure /absolute/physical/project-path
+```
+
+Use `filing` instead of `disclosure` for the filing workflow. Use your approved existing Claude account and a trusted Claude CLI installation. The launcher starts a fresh session with an empty MCP configuration. It does not change any user or account settings.
+
+The gate applies to this launcher. For other hosts or direct Claude launches, keep sensitive folders, attachments and connectors unavailable until the user confirms. A skill prompt cannot prevent host-level preloading or undo earlier processing. If the host cannot pause, stop before attaching or opening sensitive material.
 
 ## Claude Code
 
