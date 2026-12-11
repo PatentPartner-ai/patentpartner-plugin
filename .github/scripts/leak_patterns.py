@@ -2,6 +2,7 @@
 """Leak pattern check for this public repository.
 
 Blocks (exit 1): X-CASE aliases, docket numbers, absolute user paths,
+US application numbers,
 email addresses outside the allowlist, and any term from the private
 LEAK_BLOCKLIST secret. Warns only: internal ticket IDs and commit
 author or committer emails that are not a noreply or patentpartner.ai
@@ -39,7 +40,7 @@ ALLOWED_EMAIL_DOMAINS = (
 )
 
 BLOCK_RULES = [
-    ("case-alias", re.compile(r"\bX-CASE[-_A-Za-z0-9]*", re.I)),
+    ("case-alias", re.compile(r"\bX-CASE[-_]?[A-Za-z0-9]+", re.I)),
     (
         "docket-number",
         re.compile(
@@ -47,7 +48,8 @@ BLOCK_RULES = [
             re.I,
         ),
     ),
-    ("user-path", re.compile(r"/Users/[A-Za-z][\w.-]*/|[A-Za-z]:\\Users\\[A-Za-z]")),
+    ("user-path", re.compile(r"/Users/[A-Za-z][\w.-]*/|/home/[a-z][\w.-]*/|[A-Za-z]:\\Users\\[A-Za-z]")),
+    ("application-number", re.compile(r"\b1[5-9]/\d{3},\d{3}\b")),
 ]
 WARN_RULES = [
     ("ticket-id", re.compile(r"\b(?:PAT|GTM|SKIL|BENCH|ART|PAOS|CLMS)-\d+\b")),
@@ -66,7 +68,12 @@ def private_rules() -> list[re.Pattern]:
         if not entry or entry.startswith("#"):
             continue
         if entry.startswith("re:"):
-            rules.append(re.compile(entry[3:], re.I))
+            try:
+                rules.append(re.compile(entry[3:], re.I))
+            except re.error:
+                # Never echo the entry: the error text can quote it.
+                print(f"::error::leak-check private-term-{len(rules) + 1} invalid regex")
+                sys.exit(1)
         else:
             rules.append(re.compile(r"(?<!\w)" + re.escape(entry) + r"(?!\w)", re.I))
     return rules
@@ -96,15 +103,25 @@ def scan_text(path: str, text: str, privates: list[re.Pattern]):
                 yield "warning", path, n, name
 
 
-def scan_commits(rng: str):
+def scan_label(label: str, text: str, privates: list[re.Pattern]):
+    """Block rules over text that is not a file line (path, PR title, commit message)."""
+    for level, _, _, rule in scan_text(label, text, privates):
+        if level == "error":
+            yield "error", None, None, f"{rule} in {label}"
+
+
+def scan_commits(rng: str, privates: list[re.Pattern]):
     out = subprocess.run(
-        ["git", "log", "--format=%h%x00%ae%x00%ce", rng], capture_output=True, text=True
+        ["git", "log", "--format=%h%x00%ae%x00%ce%x00%B%x1e", rng], capture_output=True, text=True
     )
     if out.returncode != 0:
         yield "warning", None, None, f"commit range unreadable: {rng}"
         return
-    for row in out.stdout.splitlines():
-        sha, author, committer = row.split("\0")
+    for row in out.stdout.split("\x1e"):
+        if not row.strip():
+            continue
+        sha, author, committer, message = row.strip("\n").split("\0", 3)
+        yield from scan_label(f"commit {sha} message", message, privates)
         for who, email in (("author", author), ("committer", committer)):
             domain = email.rsplit("@", 1)[-1]
             if not domain_allowed(domain):
@@ -114,7 +131,14 @@ def scan_commits(rng: str):
 def main() -> int:
     privates = private_rules()
     findings = []
-    for path in tracked_files():
+    if not privates:
+        findings.append(("warning", None, None, "LEAK_BLOCKLIST secret is empty or not set"))
+    title = os.environ.get("PR_TITLE", "")
+    if title:
+        findings += scan_label("PR title", title, privates)
+    for i, path in enumerate(tracked_files(), 1):
+        # The name itself may be the leak, so report its position in `git ls-files`.
+        findings += scan_label(f"file name (git ls-files entry {i})", path, privates)
         try:
             data = open(path, "rb").read()
         except OSError:
@@ -124,7 +148,7 @@ def main() -> int:
         findings += scan_text(path, data.decode("utf-8", "replace"), privates)
     rng = os.environ.get("COMMIT_RANGE", "").strip()
     if rng:
-        findings += scan_commits(rng)
+        findings += scan_commits(rng, privates)
 
     errors = 0
     for level, path, line, rule in findings:
