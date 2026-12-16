@@ -75,7 +75,7 @@ The local skills run under your own coding agent's account and settings. Patent 
 
 ## Plugin structure
 
-Markdown and JSON, plus one optional Python 3 consent launcher for confidential local Claude Code sessions. The launcher starts Claude Code with safe mode and an empty MCP configuration after you type `Y`; it is not a sandbox and sends nothing itself (see [setup](docs/setup.md#confidential-intake)). No third-party Python packages and no build; the optional launcher requires Python 3 and Claude Code on a POSIX host.
+The plugin itself is Markdown and JSON. One optional Python 3 consent launcher for confidential local Claude Code sessions sits outside the plugin, in `tools/`, and runs from a clone of this repository. The launcher starts Claude Code with safe mode and an empty MCP configuration after you type `Y`; it is not a sandbox and sends nothing itself (see [setup](docs/setup.md#confidential-intake)). No third-party Python packages and no build; the optional launcher requires Python 3 and Claude Code on a POSIX host.
 
 ```text
 patentpartner-plugin/
@@ -84,12 +84,12 @@ patentpartner-plugin/
 │   ├── .claude-plugin/plugin.json    # Claude Code manifest
 │   ├── .cursor-plugin/plugin.json    # Cursor manifest
 │   ├── skills/                       # 3 skills (table above)
-│   ├── scripts/launch_private_claude.py  # Consent-gated local launcher
 │   ├── .claude-plugin/icon.png       # Listing icon
 │   └── LICENSE
+├── tools/launch_private_claude.py    # Optional consent launcher, not shipped in the plugin
 ├── docs/                             # Setup, provenance, release status
-├── .github/workflows/                # Closes outside pull requests, points to Issues
-├── tests/test_launcher.py            # Stand-in tests for the launcher (no real Claude)
+├── .github/workflows/                # Leak check, bundle check, closes outside pull requests
+├── tests/                            # Launcher stand-in tests and bundle-check tests
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md
@@ -97,7 +97,7 @@ patentpartner-plugin/
 
 ## Development
 
-Run `claude plugin validate plugin --profile directory` and keep the plugin name, version and links consistent across the manifests. See [release status](docs/release-status.md) for what has been checked and what is still open. See [provenance](docs/provenance.md) for where this package came from.
+Run `claude plugin validate plugin --profile directory` and `python3 .github/scripts/check_bundle.py` and keep the plugin name, version and links consistent across the manifests. See [release status](docs/release-status.md) for what has been checked and what is still open. See [provenance](docs/provenance.md) for where this package came from.
 
 ## Feedback
 
