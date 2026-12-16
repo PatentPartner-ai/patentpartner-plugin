@@ -13,12 +13,12 @@ This repository has been public since December 2026. The plugin was submitted to
 
 ## Repository validation (v0.7.1)
 
-- Claude Code 2.1.341 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
+- Claude Code 2.1.351 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
 - Plugin name and version (`patentpartner`, `0.7.1`) agree across the marketplace, Claude Code and Cursor manifests.
 - Three skills are present, in `plugin/`. v0.5.0 removed the setup, workspace and run skills. v0.5.1 moved the plugin into `plugin/` and removed the routing rule and the root Agent Plugins manifest.
 - All JSON and skill frontmatter parse. Local documentation links resolve inside the repository.
 - The bundled sample case (`plugin/skills/patentpartner-eval-walkthrough/samples/jujutsu-rebase-conflict-terms/`) is frozen. Its `MANIFEST.json` lists the SHA-256 of its seven other files, and all seven match in this repository.
-- The repository holds Markdown and JSON content, two license files, one icon, the GitHub workflow files and their check script, `.gitignore`, one Python consent launcher in `tools/` (outside the shipped plugin), the bundle check script, and their tests in `tests/`. It holds no credentials, account IDs, personal filesystem paths, dependency trees or browser captures.
+- The repository holds Markdown and JSON content, two license files, one icon, the GitHub workflow files and their two check scripts (leak patterns and shipped-bundle file types), `.gitignore`, one Python consent launcher in `tools/` (outside the shipped plugin), and tests in `tests/`. It holds no credentials, account IDs, personal filesystem paths, dependency trees or browser captures.
 - **Directory scan.** v0.5.4 passed the directory's scan. v0.7.0 was marked "Needs changes" because the plugin folder held a Python file. v0.7.1 keeps the plugin folder to Markdown, JSON, one PNG icon and a license, and `.github/scripts/check_bundle.py` fails any pull request that adds another file type there. Whether v0.7.1 passes the scan and policy review is known only after it is resubmitted.
 
 ## How the skills have been tested

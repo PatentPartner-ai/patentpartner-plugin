@@ -64,6 +64,19 @@ class BundleCheckTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("not in the scanned-and-passed set", result.stdout)
 
+    def test_license_below_top_level_fails(self):
+        (self.tmp / "plugin" / "skills" / "s" / "LICENSE").write_text("print(1)\n")
+        self.assertEqual(run(self.tmp).returncode, 1)
+
+    def test_non_path_source_is_a_setup_error(self):
+        (self.tmp / ".claude-plugin" / "marketplace.json").write_text(
+            json.dumps({"plugins": [{"name": "p", "source": {"source": "github", "repo": "o/r"}}]}))
+        self.assertEqual(run(self.tmp).returncode, 2)
+
+    def test_empty_plugin_list_is_a_setup_error(self):
+        (self.tmp / ".claude-plugin" / "marketplace.json").write_text(json.dumps({"plugins": []}))
+        self.assertEqual(run(self.tmp).returncode, 2)
+
     def test_missing_manifest_is_a_setup_error(self):
         (self.tmp / ".claude-plugin" / "marketplace.json").unlink()
         self.assertEqual(run(self.tmp).returncode, 2)

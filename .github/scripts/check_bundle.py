@@ -16,14 +16,17 @@ from pathlib import Path
 import sys
 
 ALLOWED_SUFFIXES = {".md", ".json", ".png"}
-ALLOWED_NAMES = {"LICENSE"}
+ALLOWED_NAMES = {"LICENSE"}  # at the plugin folder's top level only
 PYTHON_SUFFIXES = {".py", ".pyc", ".pyo", ".pyw", ".pyi", ".pyz"}
 
 
 def plugin_sources(root):
     manifest = root / ".claude-plugin" / "marketplace.json"
     plugins = json.loads(manifest.read_text(encoding="utf-8"))["plugins"]
-    return [(root / p["source"]).resolve() for p in plugins]
+    sources = [p["source"] for p in plugins]
+    if not sources or not all(isinstance(s, str) for s in sources):
+        raise ValueError("every plugin source must be a local folder path")
+    return [(root / s).resolve() for s in sources]
 
 
 def is_python(path):
@@ -45,7 +48,7 @@ def problems(source):
             found.append((rel, "symlink"))
         elif is_python(path):
             found.append((rel, "Python file"))
-        elif path.suffix.lower() not in ALLOWED_SUFFIXES and path.name not in ALLOWED_NAMES:
+        elif path.suffix.lower() not in ALLOWED_SUFFIXES and str(rel) not in ALLOWED_NAMES:
             found.append((rel, "file type not in the scanned-and-passed set"))
     return found
 
@@ -57,7 +60,7 @@ def main():
     args = parser.parse_args()
     try:
         sources = plugin_sources(args.root.resolve())
-    except (OSError, KeyError, ValueError) as error:
+    except (OSError, KeyError, TypeError, ValueError) as error:
         print(f"Setup error: cannot read the marketplace manifest ({error}).", file=sys.stderr)
         return 2
     failed = False
