@@ -1,6 +1,6 @@
 # Samples
 
-One sample is bundled. This note sits outside the sample's folder because the packet is frozen: nothing is added to it after it is packed, and `MANIFEST.json` lists the SHA-256 of every file. The one change since packing is formatting the Claude plugin directory would not accept (math markers, one code block and two words), listed file by file in the manifest under `run.edits_after_run`.
+One sample is bundled. This note sits outside the sample's folder because the packet is frozen: nothing is added to it after it is packed, and `MANIFEST.json` lists the SHA-256 of every file. The one change since packing is formatting, to meet the listing's format rules (math markers, one code block and two words), listed file by file in the manifest under `run.edits_after_run`.
 
 ## `jujutsu-rebase-conflict-terms` (software)
 

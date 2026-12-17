@@ -16,6 +16,7 @@ CHECK = ROOT / ".github" / "scripts" / "check_wording.py"
 FLAGGED = {
     "install step": "Then install it.",
     "download": "Downloaded from the release page.",
+    "claude plugin phrase": "Formatting the Claude plugin directory would not accept.",
     "package manager": "Use npm for this.",
     "shell command": "Make it private with chmod 700.",
     "hash command": "Compare with shasum -a 256.",
