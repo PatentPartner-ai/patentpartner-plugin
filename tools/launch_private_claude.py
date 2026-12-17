@@ -78,7 +78,7 @@ def main():
         return 1
 
     executable = shutil.which("claude")
-    skill = Path(__file__).resolve().parents[1] / "skills" / skill_name / "SKILL.md"
+    skill = Path(__file__).resolve().parents[1] / "plugin" / "skills" / skill_name / "SKILL.md"
     if executable is None or not skill.is_file():
         print("Stopped. Claude Code and the bundled skill must both be available.", file=sys.stderr)
         return 1

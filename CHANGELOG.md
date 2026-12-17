@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.1 — 2026-12-16
+
+Packaging fix after the Claude plugin directory blocked 0.7.0 for shipping Python:
+- The consent launcher moved out of the shipped plugin folder, from `plugin/scripts/launch_private_claude.py` to `tools/launch_private_claude.py`. It still reads the "who sees what" notice from the bundled skill, now at `plugin/skills/`, and behaves as in 0.7.0. Run it from a clone of this repository: `python3 tools/launch_private_claude.py disclosure /absolute/physical/project-path`. A directory or marketplace install no longer includes it.
+- New check, `.github/scripts/check_bundle.py`, run on every pull request by the `Bundle check` workflow: it fails when the plugin folder holds a Python file, a symlink, or any file other than Markdown, JSON, PNG and `LICENSE`. `tests/test_bundle.py` covers it.
+- The shipped bundle is skills, references, one bundled sample, host manifests, one icon and a license again, as at 0.6.0.
+
 ## 0.7.0 — 2026-12-11
 
 New local consent launcher, `plugin/scripts/launch_private_claude.py` (Python 3, POSIX):

@@ -1,4 +1,4 @@
-"""Stand-in tests for plugin/scripts/launch_private_claude.py.
+"""Stand-in tests for tools/launch_private_claude.py.
 
 These never run real Claude. A fake `claude` on PATH records each call, so the
 tests check the launcher's own mechanics: when it stops, that it does not call
@@ -21,7 +21,8 @@ import time
 import unittest
 from pathlib import Path
 
-LAUNCHER = Path(__file__).resolve().parents[1] / "plugin" / "scripts" / "launch_private_claude.py"
+LAUNCHER = Path(__file__).resolve().parents[1] / "tools" / "launch_private_claude.py"
+SKILLS = LAUNCHER.parents[1] / "plugin" / "skills"
 PROMPT = b"press Enter to stop"
 TIMEOUT = 20  # seconds per launcher run
 
@@ -203,7 +204,7 @@ class LauncherTest(unittest.TestCase):
         self.assertIn("without symlinks and an installed Claude CLI", out)
 
     def test_missing_skill_fails_closed(self):
-        copy = self.tmp / "plugin-copy" / "scripts" / LAUNCHER.name
+        copy = self.tmp / "repo-copy" / "tools" / LAUNCHER.name
         copy.parent.mkdir(parents=True)
         shutil.copy(LAUNCHER, copy)
         code, out, _ = self.run_tty("Y", "disclosure", str(self.target), launcher=copy)
@@ -212,11 +213,13 @@ class LauncherTest(unittest.TestCase):
         self.assert_not_called()
 
     def test_missing_notice_fails_closed(self):
-        copy = self.tmp / "plugin-copy"
-        shutil.copytree(LAUNCHER.parents[1], copy)
-        skill = copy / "skills" / "patentpartner-disclosure" / "SKILL.md"
+        copy = self.tmp / "repo-copy"
+        (copy / "tools").mkdir(parents=True)
+        shutil.copy(LAUNCHER, copy / "tools" / LAUNCHER.name)
+        shutil.copytree(SKILLS, copy / "plugin" / "skills")
+        skill = copy / "plugin" / "skills" / "patentpartner-disclosure" / "SKILL.md"
         skill.write_text(skill.read_text().replace("## Who sees what", "## Other"))
-        code, out, _ = self.run_tty("Y", "disclosure", str(self.target), launcher=copy / "scripts" / LAUNCHER.name)
+        code, out, _ = self.run_tty("Y", "disclosure", str(self.target), launcher=copy / "tools" / LAUNCHER.name)
         self.assertEqual(code, 1)
         self.assertIn("privacy notice could not be read", out)
         self.assert_not_called()
@@ -230,7 +233,7 @@ class LauncherTest(unittest.TestCase):
 
     # --- after consent, the handover ---------------------------------------------
     def test_exact_handover(self):
-        skills = LAUNCHER.parents[1] / "skills"
+        skills = SKILLS
         for workflow, (skill, scope, output) in SCOPES.items():
             with self.subTest(workflow=workflow):
                 self.log.unlink(missing_ok=True)

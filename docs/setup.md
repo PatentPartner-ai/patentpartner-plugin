@@ -1,13 +1,13 @@
 # Setup
 
-The `plugin/` folder contains three Markdown skills, one bundled sample, host manifests and a local Claude Code consent launcher. The launcher requires Python 3 on a POSIX host. There is no SDK, service or build. The skills make no requests to Patent Partner.
+The `plugin/` folder contains three Markdown skills, one bundled sample and host manifests. The optional local Claude Code consent launcher sits outside it, in `tools/`, so it is not part of the installed plugin; run it from a clone of this repository. The launcher requires Python 3 on a POSIX host. There is no SDK, service or build. The skills make no requests to Patent Partner.
 
 ## Confidential intake
 
 For confidential disclosure or filing in local Claude Code, run the launcher from a trusted terminal with no matter session already open. It shows the proposed scope locally and starts Claude in the selected workspace only after you type `Y`. The launcher does not open the target directory or look up Claude before that approval. Decline, EOF and noninteractive input stop the launcher.
 
 ```sh
-python3 plugin/scripts/launch_private_claude.py disclosure /absolute/physical/project-path
+python3 tools/launch_private_claude.py disclosure /absolute/physical/project-path
 ```
 
 Use `filing` instead of `disclosure` for the filing workflow. Use your approved existing Claude account and a trusted Claude CLI installation: the launcher runs the first `claude` found on your `PATH`. It does not change any user or account settings.
