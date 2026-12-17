@@ -2,7 +2,8 @@ name: Bundle check
 
 # The Claude plugin directory scans the shipped plugin folder (the marketplace
 # `source`) and blocked 0.7.0 for shipping Python. This keeps that folder to
-# Markdown, JSON, PNG and LICENSE files, and runs the repository's tests.
+# Markdown, JSON, PNG and LICENSE files, checks its wording against what the
+# scan flagged on 0.7.1, and runs the repository's tests.
 
 on:
   pull_request:
@@ -22,6 +23,9 @@ jobs:
 
       - name: Shipped bundle holds no Python
         run: python3 .github/scripts/check_bundle.py --list
+
+      - name: Shipped bundle holds no wording the directory scan flags
+        run: python3 .github/scripts/check_wording.py plugin
 
       - name: Tests
         run: python3 -m unittest discover -s tests -v

@@ -1,8 +1,8 @@
 # Release status
 
-Version: **0.7.1 — three local skills and one bundled sample case, no connector; an optional local consent launcher outside the plugin**. Last checked December 16, 2026.
+Version: **0.7.2 — three local skills and one bundled sample case, no connector; an optional local consent launcher outside the plugin**. Last checked December 17, 2026.
 
-This repository has been public since December 2026. The plugin was submitted to the Claude plugin directory as a skills-only bundle at v0.5.1 on December 8, 2026, and that listing is awaiting review. Versions 0.5.2 to 0.5.6 changed skill text only. Version 0.6.0 adds a third skill, `patentpartner-eval-walkthrough`, and the sample case it audits. Version 0.7.0 added a Python consent launcher inside the plugin folder, and the directory blocked that version for shipping Python. Version 0.7.1 moves the launcher to `tools/`, outside the shipped plugin, so the bundle holds no Python again; see the [changelog](../CHANGELOG.md).
+This repository has been public since December 2026. The plugin was submitted to the Claude plugin directory as a skills-only bundle at v0.5.1 on December 8, 2026, and that listing is awaiting review. Versions 0.5.2 to 0.5.6 changed skill text only. Version 0.6.0 adds a third skill, `patentpartner-eval-walkthrough`, and the sample case it audits. Version 0.7.0 added a Python consent launcher inside the plugin folder, and the directory blocked that version for shipping Python. Version 0.7.1 moves the launcher to `tools/`, outside the shipped plugin, so the bundle holds no Python again. The directory then flagged 0.7.1 for wording (install steps, shell commands, variables, file names), and 0.7.2 rewords that text; see the [changelog](../CHANGELOG.md).
 
 ## Connector status (December 10, 2026)
 
@@ -11,15 +11,15 @@ This repository has been public since December 2026. The plugin was submitted to
 - The connector address and sign-in steps will be added to the manifests and the [setup guide](setup.md) when the connector opens to users.
 - The earlier PatentAgents endpoint (`www.patentagents.ai/mcp`) is no longer in use. v0.1.0 to v0.3.0 were checked against that earlier service; see [provenance](provenance.md).
 
-## Repository validation (v0.7.1)
+## Repository validation (v0.7.2)
 
 - Claude Code 2.1.351 accepts the marketplace manifest (`claude plugin validate .`) and the plugin with the directory profile (`claude plugin validate plugin --profile directory`). The directory also runs a safety scan and a policy review that this command does not, so passing it is not a directory acceptance.
-- Plugin name and version (`patentpartner`, `0.7.1`) agree across the marketplace, Claude Code and Cursor manifests.
+- Plugin name and version (`patentpartner`, `0.7.2`) agree across the marketplace, Claude Code and Cursor manifests.
 - Three skills are present, in `plugin/`. v0.5.0 removed the setup, workspace and run skills. v0.5.1 moved the plugin into `plugin/` and removed the routing rule and the root Agent Plugins manifest.
 - All JSON and skill frontmatter parse. Local documentation links resolve inside the repository.
-- The bundled sample case (`plugin/skills/patentpartner-eval-walkthrough/samples/jujutsu-rebase-conflict-terms/`) is frozen. Its `MANIFEST.json` lists the SHA-256 of its seven other files, and all seven match in this repository.
-- The repository holds Markdown and JSON content, two license files, one icon, the GitHub workflow files and their two check scripts (leak patterns and shipped-bundle file types), `.gitignore`, one Python consent launcher in `tools/` (outside the shipped plugin), and tests in `tests/`. It holds no credentials, account IDs, personal filesystem paths, dependency trees or browser captures.
-- **Directory scan.** v0.5.4 passed the directory's scan. v0.7.0 was marked "Needs changes" because the plugin folder held a Python file. v0.7.1 keeps the plugin folder to Markdown, JSON, one PNG icon and a license, and `.github/scripts/check_bundle.py` fails any pull request that adds another file type there. Whether v0.7.1 passes the scan and policy review is known only after it is resubmitted.
+- The bundled sample case (`plugin/skills/patentpartner-eval-walkthrough/samples/jujutsu-rebase-conflict-terms/`) is frozen. Its `MANIFEST.json` lists the SHA-256 of its seven other files, and all seven match in this repository. In 0.7.2 three of those files had formatting changed for the directory's wording scan (math markers, one code block, two words); the manifest lists each change under `run.edits_after_run` and sets `edited_after_run: true`.
+- The repository holds Markdown and JSON content, two license files, one icon, the GitHub workflow files and their three check scripts (leak patterns, shipped-bundle file types and shipped-bundle wording), `.gitignore`, one Python consent launcher in `tools/` (outside the shipped plugin), and tests in `tests/`. It holds no credentials, account IDs, personal filesystem paths, dependency trees or browser captures.
+- **Directory scan.** v0.5.4 passed the directory's scan. v0.7.0 was marked "Needs changes" because the plugin folder held a Python file. v0.7.1 keeps the plugin folder to Markdown, JSON, one PNG icon and a license, and `.github/scripts/check_bundle.py` fails any pull request that adds another file type there. v0.7.1 then failed the directory policy check for wording: install steps, shell commands, variables and names of settings files. v0.7.2 rewords that text, and `.github/scripts/check_wording.py` fails any pull request that brings it back. Whether v0.7.2 passes is known only after it is submitted.
 
 ## How the skills have been tested
 

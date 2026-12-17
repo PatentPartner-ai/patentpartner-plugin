@@ -31,13 +31,13 @@ Give it in two places: before collecting bibliographic or entity facts, and agai
 
 The points behind the notice, for when the user asks:
 
-- **The coding agent.** The agent running this skill sends the conversation and any local files it reads or writes to its model provider under the user's existing account and privacy settings. Use the existing user-authorized agent account and workspace, subject to applicable company AI rules. Do not copy private materials to another model, web service, online PDF converter, or document processor. Public-rule lookups must use generic legal/procedural queries or official URLs and must not include invention details, source excerpts, names, addresses, or financial facts. Blank-form downloads and public-rule requests transmit ordinary request metadata; they must not transmit private session content.
+- **The coding agent.** The agent running this skill sends the conversation and any local files it reads or writes to its model provider under the user's existing account and privacy settings. Use the existing user-authorized agent account and workspace, subject to applicable company AI rules. Do not copy private materials to another model, web service, online PDF converter, or document processor. Public-rule lookups must use generic legal/procedural queries or official URLs and must not include invention details, source excerpts, names, addresses, or financial facts. Fetching blank forms and public rules sends ordinary request metadata; it must not send private session content.
 - **Patent Partner.** Receives nothing from this skill. This skill calls no Patent Partner tools.
 - **The USPTO.** Receives nothing from this skill. The user signs in to `account.uspto.gov` and `patentcenter.uspto.gov` and uploads their own filing files directly.
 
 ## Where things go
 
-When preparing a filing packet, write to a local folder outside every git repository: `~/patentpartner-filings/<project>-<YYYY-MM-DD>/` unless the user names another path. Create it readable by the user only (`chmod 700`). Do not knowingly place it inside a synced or shared folder (`iCloud Drive`, `Dropbox`, `OneDrive`, `Google Drive`, a synced `Desktop` or `Documents` folder, or a network share). If you cannot verify whether the folder syncs, state `"storage not checked"` in the handover.
+When preparing a filing packet, write to a local folder outside every git repository, named `patentpartner-filings/<project>-<YYYY-MM-DD>` in the user's home folder, unless the user names another path. Create it readable by the user only. Do not knowingly place it inside a synced or shared folder (`iCloud Drive`, `Dropbox`, `OneDrive`, `Google Drive`, a synced `Desktop` or `Documents` folder, or a network share). If you cannot verify whether the folder syncs, state `"storage not checked"` in the handover.
 
 | File | Sent anywhere by this skill? | Holds |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ Write `FILING-PACKAGE-CHECKLIST.md` with sections A to D.
 
 Follow [references/FEES-AND-PRE-UPLOAD.md](references/FEES-AND-PRE-UPLOAD.md) for:
 
-- **A. Fee table**, with its exact as-of notice above it. The provisional filing fee is $325 / $130 / $65 (large / small / micro) as of November 2026.
+- **A. Fee table**, with its exact as-of notice above it. The provisional filing fee is USD 325 / USD 130 / USD 65 (large / small / micro) as of November 2026.
 - **B. Pre-upload checklist**, including the application size fee: electronic pages count at 75% (120 rendered pages are 90 equivalent sheets), and the fee applies per additional 50 equivalent sheets or fraction above 100.
 - **C. Foreign-filing license and export check** (`35 U.S.C. §§ 184–185`; `37 C.F.R. § 5.11`). Nationality and domicile do not answer it.
 
@@ -112,14 +112,14 @@ Follow [references/POST-FILING-CALENDAR.md](references/POST-FILING-CALENDAR.md) 
 - No legal conclusions ("patentable", "novel", "infringe", "you own this", "you qualify") appear.
 - No passwords, MFA codes, ID.me links/documents, tax returns, or payment details were requested or stored.
 - Identify the exact documents intended for USPTO submission (Specification, Drawings, ADS / `Form PTO/SB/16`, and any applicable signed `Form PTO/SB/15A` or `15B`). Local preparation worksheets (`USPTO-SETUP-AND-ELIGIBILITY.md`, `PROVISIONAL-FORMS-WORKSHEET.md`, `FILING-PACKAGE-CHECKLIST.md`, `DATES.md`, `CANDIDATES.md`, and `EVIDENCE-MAP.md`) are **not** USPTO upload documents.
-- Check resolved output paths, cloud-sync/backup uncertainty, and restrictive permissions on both the directory and files (`chmod 700` / `chmod 600`). Never describe unchecked storage as guaranteed local-only.
+- Check resolved output paths, cloud-sync/backup uncertainty, and that the folder and its files are readable by the user only. Never describe unchecked storage as guaranteed local-only.
 
 ## 7. Hand over
 
 Open with the "Who sees what" notice, word for word. Then give the user, in order:
 1. Their applicable setup path (Path A or Path B) and any representation requirement triggered under `37 C.F.R. § 1.31`.
-2. Which public USPTO forms apply (`Form PTO/AIA/14` Web ADS or `Form PTO/SB/16`, plus `Form PTO/SB/15A` or `15B` if micro entity) and the provisional filing fee at the three tiers ($325 / $130 / $65 as of November 2026).
-3. The paths of any local worksheet files written (`~/patentpartner-filings/<project>-<YYYY-MM-DD>/`) and whether storage sync status was checked.
+2. Which public USPTO forms apply (`Form PTO/AIA/14` Web ADS or `Form PTO/SB/16`, plus `Form PTO/SB/15A` or `15B` if micro entity) and the provisional filing fee at the three tiers (USD 325 / USD 130 / USD 65 as of November 2026).
+3. The paths of any local worksheet files written (the `patentpartner-filings/<project>-<YYYY-MM-DD>` folder) and whether storage sync status was checked.
 4. Where their technical package stands: if they need a disclosure from code, point to [`patentpartner-disclosure`](../patentpartner-disclosure/SKILL.md); if they are ready to draft or retrieve their Specification, Claims, and Figures, point to [Patent Partner](https://patentpartner.ai).
 
 ## Sources

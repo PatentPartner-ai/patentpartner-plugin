@@ -1,6 +1,6 @@
 ---
 name: patentpartner-eval-walkthrough
-description: Walk a patent attorney or agent through a five-minute skeptical audit of the Patent Partner sample case, a frozen, unedited Patent Partner run on public material (an open-source code repository or an open-hardware design). The user's own agent checks each claim limitation and sampled specification passage against the sample disclosure, checks that the flagged gaps are real gaps the draft did not fill in, checks the claim tree, and ends with an offer to test Patent Partner on one of the user's own already-published applications. Read-only, uses only the bundled sample packet, costs nothing to run in Patent Partner. Use when the user says "evaluate Patent Partner", "try the sample case", "show me the demo", "does it stretch the facts", "audit the sample draft", or asks how to test Patent Partner without using client material. Not for drafting the user's own case (that happens in Patent Partner) or for writing a disclosure from code (use patentpartner-disclosure).
+description: Walk a patent attorney or agent through a five-minute skeptical audit of the Patent Partner sample case, a frozen Patent Partner run on public material, unedited apart from listed formatting changes (an open-source code repository or an open-hardware design). The user's own agent checks each claim limitation and sampled specification passage against the sample disclosure, checks that the flagged gaps are real gaps the draft did not fill in, checks the claim tree, and ends with an offer to test Patent Partner on one of the user's own already-published applications. Read-only, uses only the bundled sample packet, costs nothing to run in Patent Partner. Use when the user says "evaluate Patent Partner", "try the sample case", "show me the demo", "does it stretch the facts", "audit the sample draft", or asks how to test Patent Partner without using client material. Not for drafting the user's own case (that happens in Patent Partner) or for writing a disclosure from code (use patentpartner-disclosure).
 ---
 
 # Audit the Patent Partner sample case
@@ -28,7 +28,7 @@ Give it in two places: before reading the packet, and again as the first lines o
 
 ## 0. Load the packet
 
-Find the packet in this skill's `samples/` folder (one subfolder per sample, each with its own `MANIFEST.json`) or at a path the user gives. Read `MANIFEST.json` first, then compute each listed file's SHA-256 (for example `shasum -a 256`) and compare it with the manifest. If a file the manifest lists is missing, or a hash does not match, tell the user which file, and stop: no checks, no scorecard. Do not rebuild a missing file from memory or from the web. If you cannot compute hashes, say "hashes not checked" and continue.
+Find the packet in this skill's `samples/` folder (one subfolder per sample, each with its own `MANIFEST.json`) or at a path the user gives. Read `MANIFEST.json` first, then compute each listed file's SHA-256 and compare it with the manifest. If a file the manifest lists is missing, or a hash does not match, tell the user which file, and stop: no checks, no scorecard. Do not rebuild a missing file from memory or from the web. If you cannot compute hashes, say "hashes not checked" and continue.
 
 Then read the manifest's notes on the run and carry them into every step: what the run did not use (`run.not_used_by_run`), anything else it used (`run.also_used_by_run`), which paragraphs of the specification are standard text (`run.standard_text`), which saved version of `01-UNDERSTOOD.md` is packed (`run.understood_version`), and how the outputs cite the source (`source.line_numbers`). A note the manifest does not carry is simply absent: say so where it matters, and do not guess it. If a `README.md` sits beside the sample's folder, read what it says about this sample: it records what the run did and did not include (a stage not run, drawings not bundled). Carry those limits into step 6.
 
@@ -38,7 +38,7 @@ If the user has no agent with file access (a plain chat tab), use [references/BR
 
 ## 1. Orient (30 seconds)
 
-If the packet holds more than one sample, ask which one (software or hardware) and use only that one. Then, in four lines: what the source is (its name, license, and the pinned version the disclosure was written from, and whether a person edited the disclosure before the run, as the manifest records); what Patent Partner produced (the stage outputs listed in the manifest, with the Patent Partner version and run date); what the next steps check; and that the user can say "skip", "deeper" or "stop" at any point.
+If the packet holds more than one sample, ask which one (software or hardware) and use only that one. Then, in four lines: what the source is (its name, license, and the pinned version the disclosure was written from, and whether a person edited the disclosure before the run, as the manifest records); what Patent Partner produced, and any formatting edits the manifest lists under `run.edits_after_run` (the stage outputs listed in the manifest, with the Patent Partner version and run date); what the next steps check; and that the user can say "skip", "deeper" or "stop" at any point.
 
 ## 2. Fact-stretching check (about 2 minutes)
 
@@ -105,4 +105,4 @@ End with one offer, word for word:
 
 "The real test is a case you already know. Send us the publication number of one of your own published applications, and we will run it the same way so you can compare it with what you filed. Published applications are public, so nothing confidential changes hands. Email support@patentpartner.ai with the subject 'Published application test'."
 
-Show the address as a link the user can click: `[support@patentpartner.ai](mailto:support@patentpartner.ai?subject=Published%20application%20test)`. Do not collect the number in the chat, do not send anything on the user's behalf, and do not ask for unpublished or client material. If the user wants it, they send the email themselves.
+Show the address as a link the user can click: `[support@patentpartner.ai](mailto:support@patentpartner.ai)`, and give the subject line in words. Do not collect the number in the chat, do not send anything on the user's behalf, and do not ask for unpublished or client material. If the user wants it, they send the email themselves.

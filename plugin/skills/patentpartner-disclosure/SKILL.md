@@ -15,7 +15,7 @@ Think of it as the paper the repository never had. A research paper is a disclos
 - It always produces a disclosure. Any system someone spent months building has a specific way of doing something. The job is to find it and describe it well. If the best candidate is thin, write it anyway and say what is thin at the top of the file.
 - It does no prior-art search and must not promise the user that one will happen. A search query that describes an unfiled invention tells a third party what it is, so do not look anything up on the web for this task.
 - It does not file anything and it is not legal advice.
-- **No secret values in any output.** Never copy a value from `.env` files, credential files, private keys, secret stores or tokens into any file this skill writes, including `EVIDENCE-MAP.md` and other internal notes, or into the chat. If a secret file was opened by mistake, name only the kind of value (for example "a signing key") and mark it withheld.
+- **No secret values in any output.** Never copy a value from environment files, files that hold passwords or keys, private keys, secret stores or tokens into any file this skill writes, including `EVIDENCE-MAP.md` and other internal notes, or into the chat. If a secret file was opened by mistake, name only the kind of value (for example "a signing key") and mark it withheld.
 
 ## Who sees what
 
@@ -33,7 +33,7 @@ The points behind the notice, for when the user asks:
 
 ## Where things go
 
-Write to a folder outside every repository: `~/patentpartner-disclosures/<repo>-<YYYY-MM-DD>/` unless the user names another place. Create it readable by the user only.
+Write to a folder outside every repository, named `patentpartner-disclosures/<repo>-<YYYY-MM-DD>` in the user's home folder, unless the user names another place. Create it readable by the user only.
 
 Keep the internal files out of the folder the user will upload from. The upload folder holds only `DISCLOSURE-*.md` and `DATES.md`. `CANDIDATES.md` and `EVIDENCE-MAP.md` go in a sibling folder with `-internal` added to its name (for example `disclosure-out/` and `disclosure-out-internal/`), readable by the user only. If the user asks for everything in one folder, put an `upload/` and an `internal/` folder inside it. Tell the user which folder is which. Do not knowingly use a folder that syncs or is shared (iCloud Drive, Dropbox, OneDrive, Google Drive, a synced Desktop or Documents folder, a network share). Being outside git is not a privacy measure. If you cannot tell whether the location syncs or is backed up, say "storage not checked" in the handover and do not claim the files stay on the machine.
 
@@ -156,4 +156,4 @@ Write each `DISCLOSURE-<n>-<short-name>.md` from [references/DISCLOSURE-TEMPLATE
 
 Open with the "Who sees what" notice, word for word. Then tell the user, in this order: the known public, use, offer and sale events and any important unknown dates or ownership facts, whatever their age, without computing a deadline or calling anything safe; the path of each disclosure, one sentence on what it covers and its "what is thin" line; where the files are, which folder is for upload and which is internal, and whether the storage was checked; and at most three open points whose answers would most strengthen the write-up. If any detail was withheld, say so in the handover and repeat that leaving it out can limit what a later application can support, without revealing it. Finish the files before asking; do not wait for answers.
 
-To draft from a disclosure, the user uploads the file to a project in Patent Partner themselves. This skill does not upload, and it starts no drafting in Patent Partner. If a Word file is wanted and `pandoc` is installed: `pandoc DISCLOSURE-1-<name>.md -o DISCLOSURE-1-<name>.docx`.
+To draft from a disclosure, the user uploads the file to a project in Patent Partner themselves. This skill does not upload, and it starts no drafting in Patent Partner. If a Word file is wanted, the user can convert the Markdown file with a document converter they already have.

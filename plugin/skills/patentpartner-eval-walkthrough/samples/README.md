@@ -1,10 +1,10 @@
 # Samples
 
-One sample is bundled. This note sits outside the sample's folder because the packet is frozen: nothing is added to or changed in it after it is packed, and `MANIFEST.json` lists the SHA-256 of every file.
+One sample is bundled. This note sits outside the sample's folder because the packet is frozen: nothing is added to it after it is packed, and `MANIFEST.json` lists the SHA-256 of every file. The one change since packing is formatting the Claude plugin directory would not accept (math markers, one code block and two words), listed file by file in the manifest under `run.edits_after_run`.
 
 ## `jujutsu-rebase-conflict-terms` (software)
 
-A frozen, unedited Patent Partner run on a disclosure written from the public Jujutsu version-control repository ([jj-vcs/jj](https://github.com/jj-vcs/jj), Apache-2.0, release v0.48.0 at commit `7c41378`). The Jujutsu project is not affiliated with Patent Partner and has not endorsed this sample. Nothing was filed from it.
+A frozen Patent Partner run, unedited apart from those formatting changes, on a disclosure written from the public Jujutsu version-control repository ([jj-vcs/jj](https://github.com/jj-vcs/jj), Apache-2.0, release v0.48.0 at commit `7c41378`). The Jujutsu project is not affiliated with Patent Partner and has not endorsed this sample. Nothing was filed from it.
 
 What the sample is:
 

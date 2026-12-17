@@ -6,7 +6,7 @@ The citations `[S1]` to `[S18]` used in this skill's reference files.
 - **[S2] Patent Center & security measures** — `https://www.uspto.gov/patents/apply/patent-center`; `https://www.uspto.gov/about-us/news-updates/uspto-implementing-additional-security-measures-patent-center-0`
 - **[S3] MPEP § 401 (quoting 37 C.F.R. § 1.31)** — `https://www.uspto.gov/web/offices/pac/mpep/s401.html`
 - **[S4] Request for Customer Number (`Form PTO/SB/125`, rev. November 2025) & USPTO Forms Index** — `https://www.uspto.gov/sites/default/files/documents/sb0125.pdf`; `https://www.uspto.gov/patents/apply/forms`
-- **[S5] Micro entity status (§§ 2.2.1–2.2.2, 2.3; `$262,380` cap effective Sept. 15, 2026)** — `https://www.uspto.gov/patents/laws/micro-entity-status`
+- **[S5] Micro entity status (§§ 2.2.1–2.2.2, 2.3; `USD 262,380` cap effective Sept. 15, 2026)** — `https://www.uspto.gov/patents/laws/micro-entity-status`
 - **[S6] 37 C.F.R. § 11.11 (OED practitioner contact information)** — `https://www.ecfr.gov/current/title-37/section-11.11`
 - **[S7] Foreign applicants and patent practitioners (memo, July 17, 2026; `91 FR 13510`)** — `https://www.uspto.gov/sites/default/files/documents/memo-uscounsel-17jul2026.pdf`
 - **[S8] Provisional & Nonprovisional (Utility) Application Filing Guides** — `https://www.uspto.gov/patents/basics/apply/provisional-application`; `https://www.uspto.gov/patents/basics/apply/utility-patent`

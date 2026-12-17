@@ -89,7 +89,7 @@ None from an inventor: no contributor was interviewed (DISCLOSURE-1-rebase-confl
 - Public release v0.48.0 and its commit 7c41378fabc3603d72c4b77fc3ab77cc0aab1412: already public; the date of the release is not given in the materials, although the document refers to "the v0.48.0 date in the dates record" (DISCLOSURE-1-rebase-conflict-terms.md, line 101).
 - Earliest publication and individual contribution dates for this mechanism: unknown (DISCLOSURE-1-rebase-conflict-terms.md, line 101).
 - The disclosure document was "first drafted on 2026-12-09", with a review pass the same day (DISCLOSURE-1-rebase-conflict-terms.md, line 12). Whether it has been published is not stated.
-- Public use and offer for sale: the release archive was publicly downloadable (DISCLOSURE-1-rebase-conflict-terms.md, line 72); no sale is stated. Clearance is for the attorney.
+- Public use and offer for sale: the release archive was publicly available (DISCLOSURE-1-rebase-conflict-terms.md, line 72); no sale is stated. Clearance is for the attorney.
 - Planned publications, presentations or releases: none stated.
 
 ## 12. Names
