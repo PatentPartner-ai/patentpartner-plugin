@@ -94,5 +94,17 @@ class WordingCheckTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+class SkillDescriptionTest(unittest.TestCase):
+    """The skill format allows a description of at most 1024 characters."""
+
+    def test_descriptions_fit(self):
+        for skill in sorted((ROOT / "plugin" / "skills").glob("*/SKILL.md")):
+            with self.subTest(skill.parent.name):
+                head = skill.read_text(encoding="utf-8").split("---")[1]
+                line = next(l for l in head.splitlines() if l.startswith("description:"))
+                text = line[len("description:"):].strip().strip('"')
+                self.assertLessEqual(len(text), 1024)
+
+
 if __name__ == "__main__":
     unittest.main()
