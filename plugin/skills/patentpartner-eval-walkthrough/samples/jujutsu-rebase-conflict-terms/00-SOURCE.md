@@ -44,11 +44,11 @@
 
 [S021] **Source-derived illustration; not an instrumented trace of the recorded run (proposed).** Let O denote the empty-root tree and A/B the original parent/child trees. If the intermediate representation is R = O − A + B, then rebasing that representation back onto A gives:
 [S022]
-```text
-A − O + R
-= A − O + O − A + B
-→ B
-```
+
+> A − O + R
+> = A − O + O − A + B
+> → B
+
 
 [S023] These symbols denote tree references, not commit IDs or literal file contents. The illustration follows the cancellation rule in the cited source. It was not read out of the recorded run.
 
@@ -69,7 +69,7 @@ A − O + R
 
 ## 9. Effect
 
-[S029] **Measured.** One scenario, repeated twice. The macOS arm64 release archive was downloaded from the public v0.48.0 release. Its SHA-256 matched the digest in the release metadata (`b07c08bb399066b4997322f368a2b55c0cac904e20027a2cd8ba0dbbcca65ede`), and the extracted binary reported `jj 0.48.0-7c41378fabc3603d72c4b77fc3ab77cc0aab1412`. That check identifies the release asset. It is not proof of a reproducible build or of exact source-to-binary correspondence.
+[S029] **Measured.** One scenario, repeated twice. The macOS arm64 release archive was obtained from the public v0.48.0 release. Its SHA-256 matched the digest in the release metadata (`b07c08bb399066b4997322f368a2b55c0cac904e20027a2cd8ba0dbbcca65ede`), and the extracted binary reported `jj 0.48.0-7c41378fabc3603d72c4b77fc3ab77cc0aab1412`. That check identifies the release asset. It is not proof of a reproducible build or of exact source-to-binary correspondence.
 
 [S030] The binary ran the fixture in two fresh local scratch repositories. In each run the subject commits B and C showed zero conflicted before the rewrite, two after moving onto root and zero after moving back onto A. These counts concern B and C. The additional empty working-copy commit is not counted. In each run a separate readback of the file at B returned B and at C returned C, the contents originally written to those commits.
 

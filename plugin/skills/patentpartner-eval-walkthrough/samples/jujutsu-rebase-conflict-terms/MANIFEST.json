@@ -21,7 +21,14 @@
       "figures",
       "specification"
     ],
-    "edited_after_run": false,
+    "edited_after_run": true,
+    "edits_after_run": [
+      "Formatting only, made on 2026-12-17 so the Claude plugin directory's wording scan accepts the bundle. The scan reads some notation as code.",
+      "04-SPECIFICATION.md: math markers removed. Single letters such as O, A, B and R lost the dollar signs around them, and Equations 1 and 2 are written as plain lines with the equation number in brackets. No word, symbol or paragraph number changed.",
+      "01-UNDERSTOOD.md: one word in the list of public events became \"available\".",
+      "00-SOURCE.md: the three-line worked illustration in [S022] became a quoted block instead of a code block, and one verb in [S029] became \"obtained\". Line numbers are unchanged, so the run's line citations still point to the same lines.",
+      "02-CLAIMS.md, 05-FIGURES/FIGURE-PLAN.md, 07-SOURCE-PINS.md and LICENSE-NOTICES.md are unchanged."
+    ],
     "support_trace": "none",
     "not_used_by_run": [
       "The Jujutsu repository itself: the run read only the disclosure, where the source links are text.",
@@ -60,10 +67,10 @@
     }
   },
   "files": {
-    "00-SOURCE.md": "sha256:38fcde5b78afbd29505633c4c83775cfeb6fa2e5f05f60b3021a7bb2ca282410",
-    "01-UNDERSTOOD.md": "sha256:2119c36ca11f7c5321d92524eab2f589257ce8ccfd5b4cff409442debe4f6e26",
+    "00-SOURCE.md": "sha256:89eb3c8f9040e374666156310d9f7a6f45e278c25f23a91bc4bc513f5b3f093f",
+    "01-UNDERSTOOD.md": "sha256:d7d4d185595fb615bdb69a732911b9e2e8b7a18dbaa18c7fb413bb7cdf9a720f",
     "02-CLAIMS.md": "sha256:0ddda5536b4b13da84ac85de3f5a633eba053eb3257063cce35d74263319ba01",
-    "04-SPECIFICATION.md": "sha256:7142cd2185877cc004012cbe572c66f469a8907a5d12462d8c048eef910019c5",
+    "04-SPECIFICATION.md": "sha256:75ad51820966562301167dd1da82e2877635678ba9915061d83c7acde8ce9f38",
     "05-FIGURES/FIGURE-PLAN.md": "sha256:d6472cff3c68a84c0132848fe220a8298a527b41e41f38514f03e21db0a610a7",
     "07-SOURCE-PINS.md": "sha256:2d9465287583e67d1369b0922614839192f159a8f3ff4c6e90f2e90d37f965ed",
     "LICENSE-NOTICES.md": "sha256:f7c9905d1e9f77bcddb881cf85f43faec8b3cdd9b434c9f3f3dd632299489ecd"

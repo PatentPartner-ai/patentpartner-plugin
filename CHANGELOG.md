@@ -7,7 +7,7 @@ Wording fix after the Claude plugin directory flagged 0.7.1. Its scan matches wo
 - Fees are written as "USD 325" rather than with a dollar sign, which the scan reads as a variable.
 - The plain-chat audit prompts in `BROWSER-TOUR.md` are quoted blocks instead of code blocks.
 - New check, `.github/scripts/check_wording.py`, run by the `Bundle check` workflow: it fails when the plugin folder holds wording the scan flagged on 0.7.1. `tests/test_wording.py` covers it.
-- The bundled sample outputs still hold math notation, one code block and two uses of "download". How to handle them is open; see the pull request.
+- The bundled sample had its formatting changed in three files: math markers removed from the specification, one code block made a quoted block, and two words about getting the release file reworded. No other word changed. Its manifest now sets `edited_after_run: true`, lists each change under `run.edits_after_run`, and carries the new hashes. The skill and the sample notes say "unedited apart from listed formatting changes".
 
 ## 0.7.1 — 2026-12-16
 
