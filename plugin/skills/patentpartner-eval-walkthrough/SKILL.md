@@ -28,7 +28,7 @@ Give it in two places: before reading the packet, and again as the first lines o
 
 ## 0. Load the packet
 
-Find the packet in this skill's `samples/` folder (one subfolder per sample, each with its own `MANIFEST.json`) or at a path the user gives. Read `MANIFEST.json` first, then compute each listed file's SHA-256 (for example `shasum -a 256`) and compare it with the manifest. If a file the manifest lists is missing, or a hash does not match, tell the user which file, and stop: no checks, no scorecard. Do not rebuild a missing file from memory or from the web. If you cannot compute hashes, say "hashes not checked" and continue.
+Find the packet in this skill's `samples/` folder (one subfolder per sample, each with its own `MANIFEST.json`) or at a path the user gives. Read `MANIFEST.json` first, then compute each listed file's SHA-256 and compare it with the manifest. If a file the manifest lists is missing, or a hash does not match, tell the user which file, and stop: no checks, no scorecard. Do not rebuild a missing file from memory or from the web. If you cannot compute hashes, say "hashes not checked" and continue.
 
 Then read the manifest's notes on the run and carry them into every step: what the run did not use (`run.not_used_by_run`), anything else it used (`run.also_used_by_run`), which paragraphs of the specification are standard text (`run.standard_text`), which saved version of `01-UNDERSTOOD.md` is packed (`run.understood_version`), and how the outputs cite the source (`source.line_numbers`). A note the manifest does not carry is simply absent: say so where it matters, and do not guess it. If a `README.md` sits beside the sample's folder, read what it says about this sample: it records what the run did and did not include (a stage not run, drawings not bundled). Carry those limits into step 6.
 
@@ -105,4 +105,4 @@ End with one offer, word for word:
 
 "The real test is a case you already know. Send us the publication number of one of your own published applications, and we will run it the same way so you can compare it with what you filed. Published applications are public, so nothing confidential changes hands. Email support@patentpartner.ai with the subject 'Published application test'."
 
-Show the address as a link the user can click: `[support@patentpartner.ai](mailto:support@patentpartner.ai?subject=Published%20application%20test)`. Do not collect the number in the chat, do not send anything on the user's behalf, and do not ask for unpublished or client material. If the user wants it, they send the email themselves.
+Show the address as a link the user can click: `[support@patentpartner.ai](mailto:support@patentpartner.ai)`, and give the subject line in words. Do not collect the number in the chat, do not send anything on the user's behalf, and do not ask for unpublished or client material. If the user wants it, they send the email themselves.

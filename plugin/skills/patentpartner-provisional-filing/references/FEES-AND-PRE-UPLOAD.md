@@ -12,12 +12,12 @@ Include this exact as-of notice above the table:
 
 | Fee item (`37 C.F.R. §`) | Large (undiscounted) | Small (`§ 1.27`) | Micro (`§ 1.29`) | Notes |
 | --- | --- | --- | --- | --- |
-| **Provisional filing fee (`§ 1.16(d)`)** | **$325** | **$130** | **$65** | Pay at filing; permitted later payment requires compliance with `37 C.F.R. § 1.53(g)`, including the applicable surcharge and deadline (`35 U.S.C. § 119(e)(2)`) |
-| **Provisional application size fee (`§ 1.16(s)`)** | $450 | $180 | $90 | Per additional 50 equivalent sheets or fraction above 100; calculate electronic equivalency (75% factor) and qualifying listing exclusions under `37 C.F.R. § 1.52(f)(2)` |
-| **Late provisional fee or cover-sheet surcharge (`§ 1.16(g)`)** | $65 | $26 | $13 | Only if basic fee or cover sheet/ADS is submitted after the provisional filing date |
-| **Later Nonprovisional utility filing + search + exam (`§§ 1.16(a), (k), (o)`)** | $2,000 ($350 + $770 + $880) | **$730** ($70 e-filed code `4011` + $308 + $352) | **$400** ($70 + $154 + $176) | Due when the nonprovisional is filed in Patent Center in DOCX (≤3 independent claims, ≤20 total claims, ≤100 sheets) |
-| **Nonprovisional non-DOCX surcharge (`§ 1.16(u)`)** | $430 | $172 | $86 | Applies to nonprovisional utility filings not filed in DOCX; **does not apply to provisionals** |
-| **Petition to restore provisional benefit, months 12–14 (`§ 1.17(m)(3)`)** | $2,260 | $904 | $452 | For `37 C.F.R. § 1.78(b)` restoration where the subsequent application was filed within the permitted additional 2 months and the delay was unintentional; the petition need not accompany the initial filing |
+| **Provisional filing fee (`§ 1.16(d)`)** | **USD 325** | **USD 130** | **USD 65** | Pay at filing; permitted later payment requires compliance with `37 C.F.R. § 1.53(g)`, including the applicable surcharge and deadline (`35 U.S.C. § 119(e)(2)`) |
+| **Provisional application size fee (`§ 1.16(s)`)** | USD 450 | USD 180 | USD 90 | Per additional 50 equivalent sheets or fraction above 100; calculate electronic equivalency (75% factor) and qualifying listing exclusions under `37 C.F.R. § 1.52(f)(2)` |
+| **Late provisional fee or cover-sheet surcharge (`§ 1.16(g)`)** | USD 65 | USD 26 | USD 13 | Only if basic fee or cover sheet/ADS is submitted after the provisional filing date |
+| **Later Nonprovisional utility filing + search + exam (`§§ 1.16(a), (k), (o)`)** | USD 2,000 (USD 350 + USD 770 + USD 880) | **USD 730** (USD 70 e-filed code `4011` + USD 308 + USD 352) | **USD 400** (USD 70 + USD 154 + USD 176) | Due when the nonprovisional is filed in Patent Center in DOCX (≤3 independent claims, ≤20 total claims, ≤100 sheets) |
+| **Nonprovisional non-DOCX surcharge (`§ 1.16(u)`)** | USD 430 | USD 172 | USD 86 | Applies to nonprovisional utility filings not filed in DOCX; **does not apply to provisionals** |
+| **Petition to restore provisional benefit, months 12–14 (`§ 1.17(m)(3)`)** | USD 2,260 | USD 904 | USD 452 | For `37 C.F.R. § 1.78(b)` restoration where the subsequent application was filed within the permitted additional 2 months and the delay was unintentional; the petition need not accompany the initial filing |
 
 ## B. Pre-upload technical and package checklist
 

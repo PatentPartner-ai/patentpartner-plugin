@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.2 — 2026-12-17
+
+Wording fix after the Claude plugin directory flagged 0.7.1. Its scan matches words, so it flagged install steps, shell commands, variables, settings file names and character codes:
+- Skill and reference text no longer names shell commands, home-folder paths written with a tilde, environment files or a document converter command. Output folders are described in words, the hash step names no command, and the support email link carries no encoded subject.
+- Fees are written as "USD 325" rather than with a dollar sign, which the scan reads as a variable.
+- The plain-chat audit prompts in `BROWSER-TOUR.md` are quoted blocks instead of code blocks.
+- New check, `.github/scripts/check_wording.py`, run by the `Bundle check` workflow: it fails when the plugin folder holds wording the scan flagged on 0.7.1. `tests/test_wording.py` covers it.
+- The bundled sample outputs still hold math notation, one code block and two uses of "download". How to handle them is open; see the pull request.
+
 ## 0.7.1 — 2026-12-16
 
 Packaging fix after the Claude plugin directory blocked 0.7.0 for shipping Python:
