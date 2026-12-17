@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.5 — 2026-12-17
+
+- The plugin icon is now the current Patent Partner mark, the orbit tile. It replaces a draft "P" icon.
+- The release status says the plugin is live in the Claude plugin directory, since 0.7.4 on December 17, 2026.
+- No skill text changed.
+
 ## 0.7.4 — 2026-12-17
 
 Wording fix after the Claude plugin directory refused 0.7.3 for "install" text in two sample files that hold no install step:
