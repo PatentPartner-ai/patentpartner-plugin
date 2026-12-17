@@ -61,6 +61,10 @@ Upload the disclosure to a project at [patentpartner.ai](https://patentpartner.a
 
 The first two skills write to folders on your machine (`~/patentpartner-disclosures/` and `~/patentpartner-filings/`), outside every repository. The third reads its bundled sample and writes nothing. Patent Partner receives a disclosure only when you upload it yourself. The USPTO receives a filing only when you sign in to Patent Center and submit it yourself.
 
+## Our own product in results
+
+Patent Gravity LLC makes this plugin and also offers Patent Partner, a patent drafting service. Some results promote it: `patentpartner-disclosure` and `patentpartner-provisional-filing` end by pointing you there to draft, and `patentpartner-eval-walkthrough` ends with an offer to run one of your published applications through it. Every skill works without Patent Partner.
+
 ## Patent Partner connector
 
 A hosted Patent Partner connector, with your own Patent Partner sign-in, is planned. This package ships no connector; every skill works without one.
