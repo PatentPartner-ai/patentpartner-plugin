@@ -2,7 +2,8 @@
 """Find wording that Anthropic's directory scan flags in the shipped plugin folder.
 
 The scan matches words, not meaning, so this check does the same. It looks for
-install or download steps, package manager names, shell commands, variables,
+install or download steps, phrases that read like a Claude command,
+package manager names, shell commands, variables,
 home-folder paths, names of settings, credential and agent files, hook names,
 command-line options, character codes, code that looks like an address,
 and links whose target has a space.
@@ -22,6 +23,7 @@ TEXT_SUFFIXES = {".md", ".json", ".txt", ".yaml", ".yml"}
 
 RULES: list[tuple[str, re.Pattern[str]]] = [
     ("install or download step", re.compile(r"\b\w*(install|download)\w*\b", re.I)),
+    ("command-like product phrase", re.compile(r"\bclaude\s+(plugins?|mcp)\b", re.I)),
     ("package manager name", re.compile(r"\b(npm|npx|pnpm|yarn|pipx?|pip3|brew|apt-get|apt|cargo|conda|winget|choco|homebrew)\b", re.I)),
     ("shell command", re.compile(r"\b(chmod|chown|sudo|curl|wget|shasum|sha256sum|pandoc|bash|zsh|powershell)\b", re.I)),
     ("variable", re.compile(r"\$(\{|\(|[A-Za-z_]|\d|\$)")),

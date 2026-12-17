@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.4 — 2026-12-17
+
+Wording fix after the Claude plugin directory refused 0.7.3 for "install" text in two sample files that hold no install step:
+- The sample notes and the sample manifest no longer name the directory, a phrase added in 0.7.2 that can read as the start of a command. They say "the listing's format rules" instead, and so does `SAMPLE-PACKET.md`. No packed sample output changed, so its hashes are the same.
+- `.github/scripts/check_wording.py` now fails on that phrase, with a test.
+- Correction to the 0.7.3 entry: the directory's review of 0.7.2 reported files it did not cover, so 0.7.2 raising no wording finding did not show that all its wording passed.
+
 ## 0.7.3 — 2026-12-17
 
 Notice after the Claude plugin directory refused 0.7.2. The wording check passed; the one remaining finding was that skill results promote Patent Partner and the listing did not say so:
