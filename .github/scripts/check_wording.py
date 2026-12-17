@@ -21,7 +21,7 @@ from pathlib import Path
 TEXT_SUFFIXES = {".md", ".json", ".txt", ".yaml", ".yml"}
 
 RULES: list[tuple[str, re.Pattern[str]]] = [
-    ("install or download step", re.compile(r"\b(install\w*|download\w*)\b", re.I)),
+    ("install or download step", re.compile(r"\b\w*(install|download)\w*\b", re.I)),
     ("package manager name", re.compile(r"\b(npm|npx|pnpm|yarn|pipx?|pip3|brew|apt-get|apt|cargo|conda|winget|choco|homebrew)\b", re.I)),
     ("shell command", re.compile(r"\b(chmod|chown|sudo|curl|wget|shasum|sha256sum|pandoc|bash|zsh|powershell)\b", re.I)),
     ("variable", re.compile(r"\$(\{|\(|[A-Za-z_]|\d|\$)")),
@@ -46,9 +46,9 @@ def scan(root: Path) -> list[str]:
         rel = path.relative_to(root)
         in_fence = False
         for n, raw in enumerate(text.splitlines(), 1):
-            stripped = raw.strip()
-            if stripped.startswith("```"):
-                if not in_fence and stripped != "```json":
+            stripped = raw.strip().lstrip(">").strip()
+            if stripped.startswith(("```", "~~~")):
+                if not in_fence and stripped not in ("```json", "~~~json"):
                     found.append(f"{rel}:{n}: code fence (only json allowed): {stripped!r}")
                 in_fence = not in_fence
         for label, pattern in RULES:

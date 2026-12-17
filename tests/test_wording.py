@@ -34,6 +34,9 @@ FLAGGED = {
     "code address": "It reads window.top first.",
     "link with space": "[text](some target.md)",
     "text fence": "```text\nhello\n```",
+    "tilde fence": "~~~\nhello\n~~~",
+    "fence in a quote": "> ```\n> hello\n> ```",
+    "uninstall": "Uninstall the old one.",
 }
 
 CLEAN = (

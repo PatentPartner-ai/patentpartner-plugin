@@ -24,7 +24,7 @@
     "edited_after_run": true,
     "edits_after_run": [
       "Formatting only, made on 2026-12-17 so the Claude plugin directory's wording scan accepts the bundle. The scan reads some notation as code.",
-      "04-SPECIFICATION.md: math markers removed. Single letters such as O, A, B and R lost the dollar signs around them, and Equations 1 and 2 are written as plain lines with the equation number in brackets. No word, symbol or paragraph number changed.",
+      "04-SPECIFICATION.md: math markers removed. Single letters such as O, A, B and R lost the dollar signs around them, and Equations 1 and 2 are written as plain lines with the equation number in parentheses. No word, symbol or paragraph number changed.",
       "01-UNDERSTOOD.md: one word in the list of public events became \"available\".",
       "00-SOURCE.md: the three-line worked illustration in [S022] became a quoted block instead of a code block, and one verb in [S029] became \"obtained\". Line numbers are unchanged, so the run's line citations still point to the same lines.",
       "02-CLAIMS.md, 05-FIGURES/FIGURE-PLAN.md, 07-SOURCE-PINS.md and LICENSE-NOTICES.md are unchanged."
