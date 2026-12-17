@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.3 — 2026-12-17
+
+Notice after the Claude plugin directory refused 0.7.2. The wording check passed; the one remaining finding was that skill results promote Patent Partner and the listing did not say so:
+- The README gains a section, "Our own product in results", that says Patent Gravity LLC offers Patent Partner and names where results mention it: the disclosure and filing hand-overs point to it for drafting, and the sample audit ends with an offer to run one published application through it.
+- New test, `tests/test_promotion_notice.py`: it fails when the README lacks that section or when a skill that mentions Patent Partner is not named in it.
+- No skill text changed.
+
 ## 0.7.2 — 2026-12-17
 
 Wording fix after the Claude plugin directory flagged 0.7.1. Its scan matches words, so it flagged install steps, shell commands, variables, settings file names and character codes:
