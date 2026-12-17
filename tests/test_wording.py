@@ -30,7 +30,7 @@ FLAGGED = {
     "cli option": "Start it with --allowedTools.",
     "plugin option": "Use ${user_config.name} here.",
     "character code": "It&#39;s here.",
-    "url escape": "(mailto:a@b.c?subject=A%20B)",
+    "url escape": "(mailto:support@patentpartner.ai?subject=A%20B)",
     "code address": "It reads window.top first.",
     "link with space": "[text](some target.md)",
     "text fence": "```text\nhello\n```",
