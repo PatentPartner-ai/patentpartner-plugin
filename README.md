@@ -63,12 +63,7 @@ The first two skills write to folders on your machine (`~/patentpartner-disclosu
 
 ## Our own product in results
 
-Patent Gravity LLC, which makes this plugin, also offers Patent Partner, a patent drafting service. Some skill results promote it:
-
-- `patentpartner-disclosure` and `patentpartner-provisional-filing` end by pointing you to Patent Partner to draft.
-- `patentpartner-eval-walkthrough` ends with an offer to run one of your own published applications through Patent Partner.
-
-Every skill works without Patent Partner, and Patent Partner receives nothing unless you upload a file or send an email yourself.
+Patent Gravity LLC makes this plugin and also offers Patent Partner, a patent drafting service. Some results promote it: `patentpartner-disclosure` and `patentpartner-provisional-filing` end by pointing you there to draft, and `patentpartner-eval-walkthrough` ends with an offer to run one of your published applications through it. Every skill works without Patent Partner.
 
 ## Patent Partner connector
 
