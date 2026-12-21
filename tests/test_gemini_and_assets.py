@@ -67,5 +67,31 @@ class SquareSolidLogoTest(unittest.TestCase):
         self.assertEqual(color_type, 2, "PNG must be 24-bit RGB (color_type=2) with no alpha channel")
 
 
+class GrokPluginManifestTest(unittest.TestCase):
+    def test_grok_root_manifest_matches_plugin_and_skills(self):
+        grok_manifest = ROOT / ".grok-plugin" / "plugin.json"
+        self.assertTrue(grok_manifest.is_file(), ".grok-plugin/plugin.json must exist at repo root")
+        data = json.loads(grok_manifest.read_text(encoding="utf-8"))
+        claude = json.loads(CLAUDE_MANIFEST.read_text(encoding="utf-8"))
+
+        self.assertEqual(data.get("name"), claude["name"])
+        self.assertEqual(data.get("version"), claude["version"])
+        self.assertTrue(isinstance(data.get("description"), str) and data["description"].strip())
+
+        logo = data.get("logo")
+        self.assertIsInstance(logo, str)
+        logo_path = (ROOT / logo).resolve()
+        self.assertTrue(logo_path.is_relative_to(ROOT.resolve()))
+        self.assertTrue(logo_path.is_file(), f"logo not found: {logo}")
+
+        skills = data.get("skills")
+        self.assertIsInstance(skills, list)
+        self.assertEqual(len(skills), 3)
+        for rel in skills:
+            skill_dir = (ROOT / rel).resolve()
+            self.assertTrue(skill_dir.is_relative_to(ROOT.resolve()))
+            self.assertTrue((skill_dir / "SKILL.md").is_file(), f"missing SKILL.md under {rel}")
+
+
 if __name__ == "__main__":
     unittest.main()
