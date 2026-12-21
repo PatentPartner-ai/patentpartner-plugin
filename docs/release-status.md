@@ -4,11 +4,11 @@ Version: **0.7.5 — three local skills and one bundled sample case, no connecto
 
 This repository has been public since December 2026. The plugin was submitted to the Claude plugin directory as a skills-only bundle at v0.5.1 on December 8, 2026, and has been live there since v0.7.4 was published on December 17, 2026. Versions 0.5.2 to 0.5.6 changed skill text only. Version 0.6.0 adds a third skill, `patentpartner-eval-walkthrough`, and the sample case it audits. Version 0.7.0 added a Python consent launcher inside the plugin folder, and the directory blocked that version for shipping Python. Version 0.7.1 moves the launcher to `tools/`, outside the shipped plugin, so the bundle holds no Python again. The directory then flagged 0.7.1 for wording (install steps, shell commands, variables, file names), and 0.7.2 rewords that text. The directory refused 0.7.2 because skill results promote Patent Partner and the README did not say so; 0.7.3 adds that notice. The directory then refused 0.7.3 for wording in two sample files, and 0.7.4 rewords them; the directory approved it. Version 0.7.5 changes only the icon. See the [changelog](../CHANGELOG.md).
 
-## Connector status (December 10, 2026)
+## Connector status (December 21, 2026)
 
 - This package ships no MCP configuration. All three skills run without a connection.
-- A hosted Patent Partner connector, with your own Patent Partner sign-in, is in pre-release testing. It is not available to users, and there is no date for it.
-- The connector address and sign-in steps will be added to the manifests and the [setup guide](setup.md) when the connector opens to users.
+- The read-only hosted Patent Partner status connector (`https://patentpartner.ai/mcp`, single tool `get_project_status`, OAuth 2.1 scope `projects:read`) operates under limited access requiring both a pre-registered OAuth client (Dynamic Client Registration is off; published in OpenAI's plugin directory, with client-onboarding inquiries via `support@patentpartner.ai`) and an enabled Patent Partner account.
+- Verified transport, OAuth discovery, and client-onboarding details are documented in the [setup guide](setup.md#patent-partner-connector). Host manifests inside `plugin/` still ship no connector configuration.
 - The earlier PatentAgents endpoint (`www.patentagents.ai/mcp`) is no longer in use. v0.1.0 to v0.3.0 were checked against that earlier service; see [provenance](provenance.md).
 
 ## Repository validation (v0.7.5)
