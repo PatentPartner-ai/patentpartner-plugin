@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.PatentPartner-ai/patentpartner",
+  "title": "Patent Partner",
+  "description": "Read-only project and drafting-session status for authorized Patent Partner patent projects.",
+  "version": "0.7.5",
+  "websiteUrl": "https://patentpartner.ai",
+  "repository": {
+    "url": "https://github.com/PatentPartner-ai/patentpartner-plugin",
+    "source": "github",
+    "id": "1488646655"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/PatentPartner-ai/patentpartner-plugin/main/assets/patentpartner-logo-square-solid.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/PatentPartner-ai/patentpartner-plugin/main/assets/patentpartner-logo-square-solid.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://patentpartner.ai/mcp"
+    }
+  ]
+}
