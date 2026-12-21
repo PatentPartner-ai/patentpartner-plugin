@@ -64,6 +64,12 @@ Any agent that reads `SKILL.md` files can use a skill folder directly.
 
 ## Patent Partner connector
 
-The hosted connector (remote MCP with Patent Partner sign-in) is not public yet, so this package ships no MCP configuration. When it launches, the connector address and sign-in steps will be added here and to the host manifests.
+This plugin package ships no MCP configuration inside `plugin/`, and all three local skills work without a Patent Partner account or network connection.
+
+Patent Partner also hosts a read-only remote MCP status connector under limited access:
+
+- **Endpoint and transport:** `https://patentpartner.ai/mcp` using Streamable HTTP `POST` transport in JSON response mode. Browser `Origin` headers are refused with HTTP `403`. Protected-resource metadata is published at `https://patentpartner.ai/.well-known/oauth-protected-resource/mcp`. Signed-out `GET` and `POST` requests return HTTP `401` with an RFC 9728 `WWW-Authenticate: Bearer` challenge; `GET /mcp` returns HTTP `405` (`Allow: POST`) only after valid Bearer authorization.
+- **Authentication, single scope, and limited access:** OAuth 2.1 Authorization Code with `S256` PKCE through `https://clerk.patentpartner.ai`, requesting the single read-only scope `projects:read`. Dynamic Client Registration is off. Connecting requires both (1) a pre-registered OAuth client approved by Patent Partner (currently available through the published Patent Partner listing in OpenAI's plugin directory; integration providers and teams requesting client onboarding can send exact OAuth callback URIs to `support@patentpartner.ai`) and (2) an enabled Patent Partner account with external project-status access turned on.
+- **Read-only tool and result:** Exposes one read-only tool, `get_project_status`, which accepts an exact `project_id` (`^prj_[a-f0-9]{20}$`) for a project the signed-in account owns and returns `{ project_id, state, session_status }` (`state`: `empty`, `working`, `ready`, `needs_you`, or `error`; `session_status`: `creating`, `running`, `idle`, `terminated`, `error`, or `null`). Unknown, deleted, opted-out, or other-account IDs return `"Project status unavailable."` (`isError: true`). The connector cannot list projects, read disclosures or drafts, rename projects, or start runs.
 
 References: [Claude Code plugins](https://code.claude.com/docs/en/plugins-reference), [Cursor plugins](https://cursor.com/docs/plugins).
