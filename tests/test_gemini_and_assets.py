@@ -93,5 +93,48 @@ class GrokPluginManifestTest(unittest.TestCase):
             self.assertTrue((skill_dir / "SKILL.md").is_file(), f"missing SKILL.md under {rel}")
 
 
+class McpRegistryServerJsonTest(unittest.TestCase):
+    ALLOWED_KEYS = {
+        "$schema",
+        "_meta",
+        "description",
+        "icons",
+        "name",
+        "packages",
+        "remotes",
+        "repository",
+        "title",
+        "version",
+        "websiteUrl",
+    }
+
+    def test_server_json_matches_official_2025_12_11_schema(self):
+        server_path = ROOT / "server.json"
+        self.assertTrue(server_path.is_file(), "server.json must exist at repo root")
+        data = json.loads(server_path.read_text(encoding="utf-8"))
+        claude = json.loads(CLAUDE_MANIFEST.read_text(encoding="utf-8"))
+
+        self.assertTrue(set(data.keys()).issubset(self.ALLOWED_KEYS))
+        self.assertEqual(
+            data.get("$schema"),
+            "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        )
+        self.assertEqual(data.get("name"), "io.github.PatentPartner-ai/patentpartner")
+        self.assertRegex(data["name"], r"^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$")
+        self.assertEqual(data.get("version"), claude["version"])
+        self.assertTrue(1 <= len(data.get("title", "")) <= 100)
+        self.assertTrue(1 <= len(data.get("description", "")) <= 100)
+        self.assertEqual(data.get("websiteUrl"), "https://patentpartner.ai")
+        self.assertEqual(
+            data.get("remotes"),
+            [{"type": "streamable-http", "url": "https://patentpartner.ai/mcp"}],
+        )
+        icons = data.get("icons", [])
+        self.assertGreaterEqual(len(icons), 1)
+        for icon in icons:
+            self.assertTrue(icon["src"].startswith("https://"))
+            self.assertLessEqual(len(icon["src"]), 255)
+
+
 if __name__ == "__main__":
     unittest.main()
