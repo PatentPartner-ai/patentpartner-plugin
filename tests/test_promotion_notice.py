@@ -5,6 +5,7 @@ Run: python3 -m unittest discover -s tests -v
 """
 
 from pathlib import Path
+import hashlib
 import json
 import re
 import unittest
@@ -84,6 +85,26 @@ class WaitlistAndEvidenceBoundaryTest(unittest.TestCase):
             "server.json": registry["version"],
         }
         self.assertEqual(len(set(versions.values())), 1, f"manifest versions disagree: {versions}")
+
+    def test_readme_omits_undeclared_mcp_url_while_setup_keeps_connector_section(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("patentpartner.ai/mcp", readme)
+        setup = (ROOT / "docs" / "setup.md").read_text(encoding="utf-8")
+        self.assertIn("## Patent Partner connector", setup)
+
+    def test_claude_plugin_icon_matches_live_074_and_orbit_asset_preserved(self):
+        plugin_icon = (ROOT / "plugin" / ".claude-plugin" / "icon.png").read_bytes()
+        self.assertEqual(len(plugin_icon), 45207)
+        self.assertEqual(
+            hashlib.sha256(plugin_icon).hexdigest(),
+            "fba81618a2ea1afec28115e3a5facd4c98cc51fa5898aba520c75d262c35882c",
+        )
+        orbit_icon = (ROOT / "assets" / "patentpartner-icon-orbit.png").read_bytes()
+        self.assertEqual(len(orbit_icon), 77757)
+        self.assertEqual(
+            hashlib.sha256(orbit_icon).hexdigest(),
+            "8f9239d94a3268cac0c46f84150ea856ec3ffd71b123589f5adf63a6c9f37606",
+        )
 
 
 if __name__ == "__main__":

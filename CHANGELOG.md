@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.7 — 2026-12-22
+
+- Removes the remote MCP endpoint address and setup pointer from root `README.md` (keeping technical connector documentation in `docs/setup.md`) so the Claude plugin directory policy review no longer flags an undeclared MCP server in plugin text.
+- Restores `plugin/.claude-plugin/icon.png` to the live v0.7.4 icon bytes (45,207 bytes) so the Claude plugin directory's image-immutability check passes, while keeping the orbit-tile mark outside `plugin/` at `assets/patentpartner-icon-orbit.png` for portal icon upload.
+- Adds regression tests in `tests/test_promotion_notice.py` guarding both fixes. No skill text changed.
+
 ## 0.7.6 — 2026-12-21
 
 - `patentpartner-disclosure` and `patentpartner-provisional-filing` handovers and `GEMINI.md` links now include the permanent sign-in-free invite link (`https://patentpartner.ai/waitlist`) alongside `https://patentpartner.ai`.
