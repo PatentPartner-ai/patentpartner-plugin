@@ -135,6 +135,18 @@ class McpRegistryServerJsonTest(unittest.TestCase):
             self.assertTrue(icon["src"].startswith("https://"))
             self.assertLessEqual(len(icon["src"]), 255)
 
+    def test_manual_oidc_publish_workflow_has_no_auto_trigger(self):
+        wf = ROOT / ".github" / "workflows" / "publish-mcp-registry.yml"
+        self.assertTrue(wf.is_file(), "manual OIDC publish workflow must exist")
+        text = wf.read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", text)
+        self.assertIn("confirm_version:", text)
+        self.assertIn("github.ref == 'refs/heads/main'", text)
+        self.assertIn("github-oidc", text)
+        self.assertNotIn("\n  push:", text)
+        self.assertNotIn("\n  pull_request:", text)
+        self.assertNotIn("\n  release:", text)
+
 
 if __name__ == "__main__":
     unittest.main()
