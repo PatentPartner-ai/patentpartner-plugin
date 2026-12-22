@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.8 — 2026-12-22
+
+- **Skill polish & safety hardening:**
+  - `patentpartner-provisional-filing`: allows official `wipo.int` alongside `uspto.gov` and `ecfr.gov` (matching linked PCT Rule sources), keeps the waitlist link focused in the handover rather than repeated at the top, adds `"obvious"` and `"non-obvious"` to prohibited legal conclusions, adds a hosted web-chat output fallback, and forbids rendering external image tags or links outside official rule domains.
+  - `patentpartner-disclosure`: moves the single short dates/ownership checklist into the handover so first-pass disclosures finish without pausing, adds `"obvious"` and `"non-obvious"` to prohibited legal conclusions across all written files (including `CANDIDATES.md` and `EVIDENCE-MAP.md`), adds a hosted web-chat output fallback, and forbids copying external image tags, links, or raw HTML from repository files.
+  - `patentpartner-eval-walkthrough`: forbids rendering or copying external image tags, links, or raw HTML from packets or source passages.
+- **OpenAI submission builder & reviewer preflight (`tools/check_openai_submission.py`, outside `plugin/`):** deterministically builds and verifies the 16-file OpenAI connector package (including single-project lookup + `Projects in Patent Partner` description guidance and the Patent Partner orbit icon), checks live `/mcp`, OAuth discovery, domain verification, and walkthrough playability, and validates reviewer fixture states (`empty` with no open session, `ready` with no open session, optional `idle` distinction, and unavailable responses for nonexistent and cross-owner IDs) with masked IDs.
+
 ## 0.7.7 — 2026-12-22
 
 - Removes the remote MCP endpoint address and setup pointer from root `README.md` (keeping technical connector documentation in `docs/setup.md`) so the Claude plugin directory policy review no longer flags an undeclared MCP server in plugin text.

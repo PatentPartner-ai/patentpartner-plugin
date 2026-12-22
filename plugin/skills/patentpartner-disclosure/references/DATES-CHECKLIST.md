@@ -14,7 +14,7 @@ A tag or commit date is not a publication date. Record what the evidence shows a
 
 **Ownership facts.** No conclusions. For each person who designed the parts in question: employee, contractor or founder at the time; whether a written invention assignment to the company exists; whether any of it was built while employed elsewhere or with another company's equipment or information. Also the repository's own license and whether the code was ever released under it, and the license of any open-source code inside a mechanism.
 
-Look in the repo first: release tags, changelogs, publish workflows, package metadata, license files. Then ask the user once, as one short checklist covering the event kinds and the ownership facts, and invite them to point at records. Do not turn each missing field into its own question. If they do not answer, mark those rows unknown and continue. "None found" is not "none happened".
+Look in the repo and prompt first: release tags, changelogs, publish workflows, package metadata, license files. Mark unanswered rows unknown and continue through the disclosure without pausing first, then include one short checklist covering the event kinds and the ownership facts in the handover so the user can fill gaps in one reply and point at records. Do not turn each missing field into its own question. "None found" is not "none happened".
 
 After step 3, come back and note which candidate each event involved. A release that predates a mechanism did not disclose it.
 
