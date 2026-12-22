@@ -67,7 +67,7 @@ Patent Gravity LLC makes this plugin and also offers Patent Partner, a patent dr
 
 ## Patent Partner connector
 
-A read-only hosted Patent Partner status connector (`https://patentpartner.ai/mcp`, OAuth scope `projects:read`) is available with limited access for enabled Patent Partner accounts through pre-registered OAuth clients; see [setup](docs/setup.md#patent-partner-connector) for transport, sign-in, and client-onboarding details. This package ships no MCP configuration, and every skill works without a Patent Partner connection.
+A separate read-only Patent Partner project-status connector, using your own Patent Partner sign-in, is available with limited access outside this plugin. This package ships no connector; every skill works without one.
 
 ## What this plugin is not
 
