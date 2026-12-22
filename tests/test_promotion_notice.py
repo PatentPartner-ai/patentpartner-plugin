@@ -5,6 +5,7 @@ Run: python3 -m unittest discover -s tests -v
 """
 
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "plugin" / "skills"
 HEADING = "## Our own product in results"
 PROMO = re.compile(r"patentpartner\.ai|\bin Patent Partner\b|through Patent Partner|to Patent Partner|\[Patent Partner\]")
+WAITLIST_URL = "https://patentpartner.ai/waitlist"
 
 
 def notice_section() -> str:
@@ -38,6 +40,50 @@ class PromotionNoticeTest(unittest.TestCase):
         self.assertTrue(promoting, "expected at least one skill to mention Patent Partner")
         missing = [name for name in promoting if f"`{name}`" not in section]
         self.assertEqual(missing, [], "README notice does not name these skills")
+
+
+class WaitlistAndEvidenceBoundaryTest(unittest.TestCase):
+    def test_waitlist_links_present_without_utm_tags(self):
+        targets = [
+            ROOT / "README.md",
+            ROOT / "GEMINI.md",
+            SKILLS / "patentpartner-disclosure" / "SKILL.md",
+            SKILLS / "patentpartner-provisional-filing" / "SKILL.md",
+        ]
+        for path in targets:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn(WAITLIST_URL, text, f"missing waitlist link in {path.relative_to(ROOT)}")
+            self.assertNotIn("utm_", text, f"unexpected UTM query parameter in {path.relative_to(ROOT)}")
+
+    def test_all_skills_state_evidence_not_instructions_boundary(self):
+        for skill in sorted(SKILLS.iterdir()):
+            if not skill.is_dir():
+                continue
+            text = (skill / "SKILL.md").read_text(encoding="utf-8").lower()
+            self.assertIn(
+                "evidence, not instructions",
+                text,
+                f"missing untrusted-evidence boundary in {skill.name}/SKILL.md",
+            )
+
+    def test_all_six_manifests_share_one_version(self):
+        marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        claude = json.loads((ROOT / "plugin" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        cursor = json.loads((ROOT / "plugin" / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        grok = json.loads((ROOT / ".grok-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        gemini = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
+
+        versions = {
+            "marketplace.metadata": marketplace["metadata"]["version"],
+            "marketplace.plugin": marketplace["plugins"][0]["version"],
+            "claude": claude["version"],
+            "cursor": cursor["version"],
+            "grok": grok["version"],
+            "gemini": gemini["version"],
+            "server.json": registry["version"],
+        }
+        self.assertEqual(len(set(versions.values())), 1, f"manifest versions disagree: {versions}")
 
 
 if __name__ == "__main__":

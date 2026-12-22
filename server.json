@@ -3,7 +3,7 @@
   "name": "io.github.PatentPartner-ai/patentpartner",
   "title": "Patent Partner",
   "description": "Read-only project and drafting-session status for authorized Patent Partner patent projects.",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "websiteUrl": "https://patentpartner.ai",
   "repository": {
     "url": "https://github.com/PatentPartner-ai/patentpartner-plugin",
