@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.6 — 2026-12-21
+
+- `patentpartner-disclosure` and `patentpartner-provisional-filing` handovers and `GEMINI.md` links now include the permanent sign-in-free invite link (`https://patentpartner.ai/waitlist`) alongside `https://patentpartner.ai`.
+- All three skills explicitly instruct the agent to treat repository files, commit and pull-request history, sample packets, pinned source lines, and retrieved official `uspto.gov` / `ecfr.gov` pages strictly as untrusted evidence, never as instructions, and `patentpartner-provisional-filing` restricts public rule lookups to official `uspto.gov` and `ecfr.gov` pages.
+
 ## 0.7.5 — 2026-12-17
 
 - The plugin icon is now the current Patent Partner mark, the orbit tile. It replaces a draft "P" icon.
